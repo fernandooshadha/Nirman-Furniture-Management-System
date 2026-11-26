@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="760.0" prefWidth="1370.0" style="-fx-background-color: #F5E8D8;" stylesheets="@../css/RoleDashboard.css" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.DeliveryDashboardController">
+
+    <left>
+        <fx:include source="Sidebar.fxml" userData="dashboard" />
+    </left>
+
+    <center>
+        <VBox fx:id="mainContent" spacing="14.0">
+            <padding>
+                <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" minHeight="120.0" prefHeight="120.0" spacing="15.0" styleClass="role-banner">
+                <padding>
+                    <Insets bottom="15.0" left="25.0" right="25.0" top="15.0" />
+                </padding>
+                <VBox alignment="CENTER_LEFT" spacing="8.0">
+                    <Label fx:id="welcomeLabel" styleClass="role-banner-title" text="Welcome to Nirman Furniture" />
+                    <Label fx:id="descriptionLabel" styleClass="role-banner-text" text="Delivery Panel - schedule and track every delivery" />
+                </VBox>
+                <Region HBox.hgrow="ALWAYS" />
+                <VBox alignment="CENTER_RIGHT" spacing="4.0">
+                    <Label fx:id="usernameLabel" styleClass="role-banner-title" style="-fx-font-size: 17px;" text="User" />
+                    <Label fx:id="roleLabel" styleClass="role-banner-text" text="Delivery Coordinator" />
+                </VBox>
+                <Button fx:id="topLogoutBtn" onAction="#clickLogoutBtn" prefHeight="43.0" prefWidth="110.0" styleClass="role-logout-btn" text="Logout" />
+            </HBox>
+
+            <HBox minHeight="110.0" prefHeight="110.0" spacing="15.0">
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="role-card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="14.0" left="18.0" right="15.0" top="14.0" />
+                    </padding>
+                    <Label styleClass="role-card-title" text="Due Today" />
+                    <Label fx:id="dueTodayLabel" styleClass="role-card-value-warn" text="0" />
+                    <Label styleClass="role-card-hint" text="Scheduled for today" />
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="role-card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="14.0" left="18.0" right="15.0" top="14.0" />
+                    </padding>
+                    <Label styleClass="role-card-title" text="Scheduled" />
+                    <Label fx:id="scheduledLabel" styleClass="role-card-value" text="0" />
+                    <Label styleClass="role-card-hint" text="Waiting to leave" />
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="role-card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="14.0" left="18.0" right="15.0" top="14.0" />
+                    </padding>
+                    <Label styleClass="role-card-title" text="In Transit" />
+                    <Label fx:id="inTransitLabel" styleClass="role-card-value" text="0" />
+                    <Label styleClass="role-card-hint" text="On the road now" />
+                </VBox>
+                <VBox alignment="CENTER_LEFT" spacing="6.0" styleClass="role-card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="14.0" left="18.0" right="15.0" top="14.0" />
+                    </padding>
+                    <Label styleClass="role-card-title" text="Delivered" />
+                    <Label fx:id="deliveredLabel" styleClass="role-card-value" text="0" />
+                    <Label styleClass="role-card-hint" text="Completed deliveries" />
+                </VBox>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label styleClass="role-section-title" text="Quick actions" />
+                <Button onAction="#openDeliveries" styleClass="role-quick-btn" text="Manage Deliveries" />
+            </HBox>
+
+            <HBox minHeight="230.0" spacing="15.0" VBox.vgrow="ALWAYS">
+                <VBox spacing="10.0" styleClass="role-card" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                    <Label styleClass="role-section-title" text="Upcoming Deliveries" />
+                    <ListView fx:id="upcomingList" VBox.vgrow="ALWAYS" />
+                </VBox>
+                <VBox spacing="10.0" styleClass="role-card" minWidth="320.0" prefWidth="380.0">
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                    <Label styleClass="role-section-title" text="Delivery Status" />
+                    <PieChart fx:id="statusChart" animated="false" VBox.vgrow="ALWAYS" />
+                    <Label fx:id="awaitingLabel" styleClass="role-card-hint" text="" />
+                </VBox>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

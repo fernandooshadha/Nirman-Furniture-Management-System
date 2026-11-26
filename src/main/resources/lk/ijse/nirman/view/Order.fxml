@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.OrderController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Order.css" />
+   </stylesheets>
+
+   <left>
+      <fx:include source="Sidebar.fxml" userData="order" />
+   </left>
+
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="content-area" stylesheets="@../css/Order.css">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <!-- Header banner -->
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="120.0" prefHeight="120.0" spacing="15.0" styleClass="customer-banner">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" styleClass="banner-title" text="Order Management" />
+                        <Label fx:id="descriptionLabel" styleClass="banner-subtitle" text="Create and manage customer orders" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <VBox alignment="CENTER_LEFT" spacing="4.0">
+                     <children>
+                        <Label fx:id="usernameLabel" styleClass="banner-user" text="Admin" />
+                        <Label fx:id="roleLabel" styleClass="banner-role" text="Administrator" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- Order card -->
+            <VBox fx:id="orderSection" spacing="12.0" styleClass="order-card" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+               </padding>
+               <children>
+
+                  <!-- Form row -->
+                  <HBox spacing="15.0">
+                     <children>
+
+                        <!-- Customer / order details -->
+                        <VBox spacing="10.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="section-title" text="Order Details" />
+                              <GridPane hgap="12.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Order ID" GridPane.rowIndex="0" />
+                                    <TextField fx:id="orderIdField" editable="false" promptText="ORD-20261107-001" styleClass="order-field, readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label styleClass="form-label" text="Customer" GridPane.rowIndex="1" />
+                                    <ComboBox fx:id="customerField" maxWidth="Infinity" promptText="Select or search customer (ID / name / phone)" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="form-label" text="Order Date" GridPane.rowIndex="2" />
+                                    <TextField fx:id="orderDateField" promptText="2026-11-07" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                 </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
+                              </GridPane>
+                           </children>
+                        </VBox>
+
+                        <!-- Item entry -->
+                        <VBox spacing="10.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="section-title" text="Add Item" />
+                              <GridPane hgap="12.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Furniture" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="furnitureField" maxWidth="Infinity" promptText="Select or search furniture (ID / code / name)" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label styleClass="form-label" text="Quantity" GridPane.rowIndex="1" />
+                                    <TextField fx:id="quantityField" promptText="1" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="form-label" text="Unit Price" GridPane.rowIndex="2" />
+                                    <TextField fx:id="unitPriceField" promptText="0.00" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                 </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
+                              </GridPane>
+                              <HBox alignment="CENTER_RIGHT">
+                                 <children>
+                                    <Button fx:id="addToCartBtn" mnemonicParsing="false" onAction="#addToCartOnAction" styleClass="btn-secondary" text="Add to Cart" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+
+                        <!-- Summary -->
+                        <VBox minWidth="260.0" prefWidth="260.0" spacing="8.0" styleClass="section-box, summary-box">
+                           <children>
+                              <Label styleClass="section-title" text="Order Summary" />
+                              <HBox styleClass="summary-row">
+                                 <children>
+                                    <Label text="Sub Total" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="subTotalLabel" text="0.00" />
+                                 </children>
+                              </HBox>
+                              <HBox styleClass="summary-row">
+                                 <children>
+                                    <Label text="Discount" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="discountLabel" text="0%" />
+                                 </children>
+                              </HBox>
+                              <HBox styleClass="summary-row">
+                                 <children>
+                                    <Label text="Discount Amount" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="discountAmountLabel" text="0.00" />
+                                 </children>
+                              </HBox>
+                              <Region VBox.vgrow="ALWAYS" />
+                              <HBox styleClass="summary-total">
+                                 <children>
+                                    <Label styleClass="summary-total-text" text="Grand Total" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="grandTotalLabel" styleClass="summary-total-text" text="0.00" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <!-- Cart (unfinished order) and saved orders (database) -->
+                  <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                     <tabs>
+                        <Tab text="Current Order (Cart)">
+                           <content>
+                              <TableView fx:id="orderTable" prefHeight="211.0" prefWidth="1085.0" styleClass="order-table">
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                                 <columns>
+                                    <TableColumn fx:id="colNo" maxWidth="60.0" minWidth="50.0" text="#" />
+                                    <TableColumn fx:id="colItem" text="Furniture Item" />
+                                    <TableColumn fx:id="colCategory" text="Category" />
+                                    <TableColumn fx:id="colUnitPrice" text="Unit Price (LKR)" />
+                                    <TableColumn fx:id="colQty" text="Quantity" />
+                                    <TableColumn fx:id="colTotal" text="Total (LKR)" />
+                                    <TableColumn fx:id="colAction" text="Action" />
+                                 </columns>
+                              </TableView>
+                           </content>
+                        </Tab>
+                        <Tab text="Saved Orders">
+                           <content>
+                              <TableView fx:id="savedTable" styleClass="order-table">
+                                 <columnResizePolicy>
+                                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                                 </columnResizePolicy>
+                                 <columns>
+                                    <TableColumn fx:id="colSavedNo" text="Order No" />
+                                    <TableColumn fx:id="colSavedCustomer" text="Customer" />
+                                    <TableColumn fx:id="colSavedDate" text="Date" />
+                                    <TableColumn fx:id="colSavedTotal" text="Total (LKR)" />
+                                    <TableColumn fx:id="colSavedStatus" text="Status" />
+                                 </columns>
+                              </TableView>
+                           </content>
+                        </Tab>
+                     </tabs>
+                  </TabPane>
+
+                  <!-- Button bar -->
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#clearOnAction" styleClass="btn-ghost" text="Clear" />
+                        <Button fx:id="searchBtn" mnemonicParsing="false" onAction="#searchOnAction" styleClass="btn-ghost" text="Search" />
+                        <Button fx:id="refreshBtn" mnemonicParsing="false" onAction="#refreshOnAction" styleClass="btn-ghost" text="Refresh" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="whatsappBtn" mnemonicParsing="false" onAction="#whatsappOnAction" styleClass="btn-secondary" text="WhatsApp" />
+                        <Button fx:id="printBtn" mnemonicParsing="false" onAction="#printOnAction" styleClass="btn-secondary" text="Print" />
+                        <Button fx:id="placeOrderBtn" mnemonicParsing="false" onAction="#placeOrderOnAction" styleClass="btn-primary" text="Place Order" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

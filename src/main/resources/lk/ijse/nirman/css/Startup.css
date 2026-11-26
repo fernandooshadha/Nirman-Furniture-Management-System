@@ -1,0 +1,108 @@
+
+/* =========================================
+   NIRMAN FURNITURE MANAGEMENT SYSTEM
+   Startup Screen Stylesheet
+   ========================================= */
+
+/* Main background */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #21150F;
+}
+
+/* Brand name */
+.brand-title {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Brand subtitle */
+.brand-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: #E8DFD3;
+}
+
+/* Main welcome heading */
+.welcome-title {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+/* Heading highlight */
+.welcome-highlight {
+    -fx-text-fill: #D6A574;
+}
+
+/* Description below heading */
+.welcome-description {
+    -fx-font-size: 16px;
+    -fx-text-fill: #F0E6DA;
+}
+
+/* Get Started button */
+.get-started-button {
+    -fx-background-color: #8B5E3C;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+
+    -fx-padding: 15px 36px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0, 0, 0, 0.30),
+        12, 0, 0, 4
+    );
+}
+
+/* Button hover */
+.get-started-button:hover {
+    -fx-background-color: #A87953;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(0, 0, 0, 0.40),
+        16, 0, 0, 5
+    );
+}
+
+/* Button pressed */
+.get-started-button:pressed {
+    -fx-background-color: #68452D;
+    -fx-translate-y: 1px;
+}
+
+/* Footer */
+.footer-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #D8C9B8;
+}
+
+/* Optional secondary button */
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: #D6A574;
+    -fx-border-width: 1.2px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-padding: 13px 28px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: rgba(214, 165, 116, 0.18);
+}
+
+/* Optional overlay styling if using a styled Region */
+.dark-overlay {
+    -fx-background-color: rgba(33, 21, 15, 0.48);
+}

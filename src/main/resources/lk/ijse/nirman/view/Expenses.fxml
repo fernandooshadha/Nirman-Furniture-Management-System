@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.ExpensesController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Order.css" />
+      <URL value="@../css/Payment.css" />
+      <URL value="@../css/Expenses.css" />
+   </stylesheets>
+
+   <left>
+      <fx:include source="Sidebar.fxml" userData="expenses" />
+   </left>
+
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="content-area">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <!-- Header banner -->
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="120.0" prefHeight="120.0" spacing="15.0" styleClass="customer-banner">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="banner-title" text="Expense Management" textFill="WHITE" />
+                        <Label styleClass="banner-subtitle" text="Record and review business expenses" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <VBox alignment="CENTER_LEFT" spacing="4.0">
+                     <children>
+                        <Label fx:id="usernameLabel" styleClass="banner-user" text="Admin" />
+                        <Label fx:id="roleLabel" styleClass="banner-role" text="Administrator" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- Main card -->
+            <VBox spacing="12.0" styleClass="order-card" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+               </padding>
+               <children>
+                  <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                     <children>
+
+                        <!-- LEFT: expense form -->
+                        <VBox minWidth="380.0" prefWidth="400.0" spacing="10.0" styleClass="section-box">
+                           <padding>
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Expense Details" />
+                              <GridPane hgap="12.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Expense ID" GridPane.rowIndex="0" />
+                                    <TextField fx:id="expenseIdField" editable="false" promptText="Auto" styleClass="readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label styleClass="form-label" text="Type" GridPane.rowIndex="1" />
+                                    <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <ComboBox fx:id="typeCombo" maxWidth="1.7976931348623157E308" promptText="Select type" HBox.hgrow="ALWAYS" />
+                                          <Button fx:id="addTypeBtn" mnemonicParsing="false" onAction="#handleAddType" styleClass="btn-secondary" text="+ New" />
+                                       </children>
+                                    </HBox>
+
+                                    <Label styleClass="form-label" text="Amount (Rs.)" GridPane.rowIndex="2" />
+                                    <TextField fx:id="amountField" promptText="2500.00" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                    <Label styleClass="form-label" text="Date" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="datePicker" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                    <Label styleClass="form-label" text="Order" GridPane.rowIndex="4" />
+                                    <ComboBox fx:id="orderCombo" maxWidth="1.7976931348623157E308" promptText="Optional - search order" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                    <Label styleClass="form-label" text="Purchase" GridPane.rowIndex="5" />
+                                    <ComboBox fx:id="purchaseCombo" maxWidth="1.7976931348623157E308" promptText="Optional - search purchase" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                                    <Label styleClass="form-label" text="Description" GridPane.rowIndex="6" GridPane.valignment="TOP" />
+                                    <TextArea fx:id="descriptionArea" prefRowCount="3" promptText="Optional notes" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                 </children>
+                              </GridPane>
+
+                              <FlowPane hgap="10.0" vgap="10.0">
+                                 <children>
+                                    <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSave" styleClass="btn-primary" text="Save" />
+                                    <Button fx:id="updateBtn" mnemonicParsing="false" onAction="#handleUpdate" styleClass="btn-primary" text="Update" />
+                                    <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#handleDelete" styleClass="btn-danger" text="Delete" />
+                                    <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#handleClear" styleClass="btn-secondary" text="Clear" />
+                                 </children>
+                              </FlowPane>
+                           </children>
+                        </VBox>
+
+                        <!-- RIGHT: filters + table -->
+                        <VBox prefWidth="640.0" spacing="10.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Expense Records" />
+
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <TextField fx:id="searchField" onAction="#handleSearch" promptText="Search type, description or ID" styleClass="order-field" HBox.hgrow="ALWAYS" />
+                                    <ComboBox fx:id="filterTypeCombo" prefWidth="150.0" promptText="All Types" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="8.0">
+                                 <children>
+                                    <Label styleClass="form-label" text="From" />
+                                    <DatePicker fx:id="fromDatePicker" prefWidth="140.0" />
+                                    <Label styleClass="form-label" text="To" />
+                                    <DatePicker fx:id="toDatePicker" prefWidth="140.0" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="searchBtn" mnemonicParsing="false" onAction="#handleSearch" styleClass="btn-primary" text="Search" />
+                                    <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#handleResetFilters" styleClass="btn-secondary" text="Reset" />
+                                 </children>
+                              </HBox>
+
+                              <TableView fx:id="expenseTable" styleClass="order-table" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                                    <TableColumn fx:id="colDate" prefWidth="90.0" text="Date" />
+                                    <TableColumn fx:id="colType" prefWidth="110.0" text="Type" />
+                                    <TableColumn fx:id="colAmount" prefWidth="100.0" text="Amount" />
+                                    <TableColumn fx:id="colOrder" prefWidth="90.0" text="Order" />
+                                    <TableColumn fx:id="colPurchase" prefWidth="80.0" text="Purchase" />
+                                    <TableColumn fx:id="colDescription" prefWidth="200.0" text="Description" />
+                                    <TableColumn fx:id="colRecordedBy" prefWidth="110.0" text="Recorded By" />
+                                 </columns>
+                              </TableView>
+
+                              <HBox alignment="CENTER_LEFT" spacing="20.0">
+                                 <children>
+                                    <Label fx:id="countLabel" styleClass="expense-summary" text="Records: 0" />
+                                    <Label fx:id="totalLabel" styleClass="expense-summary" text="Total: Rs. 0.00" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="exportBtn" mnemonicParsing="false" onAction="#handleExport" styleClass="btn-secondary" text="Export CSV" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

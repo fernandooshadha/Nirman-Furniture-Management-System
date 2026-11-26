@@ -1,0 +1,66 @@
+/* =====================================================================
+   PageBase.css - light-mode look of colours that used to be written
+   inline (style="...") in the FXML files.
+
+   Why this file exists: an inline style always beats any stylesheet, so
+   dark.css could never recolour those nodes. Moving the colours into
+   classes keeps the light theme exactly as it was and lets dark.css
+   override them. Dark rules for these classes live in dark.css.
+   ===================================================================== */
+
+/* page background (was style="-fx-background-color: #F5E8D8;" on every page root) */
+.order-root {
+    -fx-background-color: #F5E8D8;
+}
+
+/* white form / search cards on Customer, Supplier, Category */
+.form-card {
+    -fx-background-color: white;
+    -fx-border-color: #E8DBCA;
+}
+
+/* Purchase page */
+.purchase-section {
+    -fx-background-color: #FBF5EE;
+    -fx-border-color: #E6D6C4;
+}
+
+.purchase-box {
+    -fx-border-color: #CCCCCC;
+}
+
+.purchase-id-field {
+    -fx-background-color: white;
+    -fx-border-color: #D6C4B5;
+}
+
+/* Profile page */
+.profile-avatar {
+    -fx-background-color: #E8DBCA;
+}
+
+.profile-role-badge {
+    -fx-background-color: #F3D9B9;
+}
+
+.profile-note {
+    -fx-background-color: #F3E3D0;
+    -fx-text-fill: #684329;
+}
+
+/* Dashboard + Cashier dashboard */
+.stat-value {
+    -fx-text-fill: #704321;
+}
+
+.stat-note {
+    -fx-text-fill: #777777;
+}
+
+.card-heading {
+    -fx-text-fill: #321A0B;
+}
+
+.sales-bar {
+    -fx-bar-fill: #704321;
+}

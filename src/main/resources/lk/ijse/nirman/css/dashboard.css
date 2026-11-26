@@ -1,0 +1,20 @@
+.logout-Btn{
+    -fx-background-color: #e74c3c; 
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-transition: -fx-background-color 0.2s;
+}
+
+.logout-Btn:hover {
+    -fx-background-color: #c0392b;
+}
+
+.logout-Btn:pressed {
+    -fx-background-color: #962d22;
+    -fx-translate-y: 1px;
+}

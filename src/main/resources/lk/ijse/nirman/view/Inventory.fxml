@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.InventoryController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Category.css" />
+      <URL value="@../css/Furniture.css" />
+      <URL value="@../css/Inventory.css" />
+      <URL value="@../css/PageBase.css" />
+   </stylesheets>
+   <left>
+      <fx:include source="Sidebar.fxml" userData="inventory" />
+   </left>
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="root" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <!-- ===== Banner (same as Furniture) ===== -->
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="110.0" prefHeight="110.0" spacing="15.0" styleClass="customer-banner" stylesheets="@../css/Customer.css">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;" text="Inventory Management" />
+                        <Label fx:id="descriptionLabel" style="-fx-font-size: 14px; -fx-text-fill: white;" text="Monitor stock levels and movements" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <HBox fx:id="userProfileBox" alignment="CENTER" spacing="10.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                           <children>
+                              <Label fx:id="usernameLabel" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Admin" />
+                              <Label fx:id="roleLabel" style="-fx-text-fill: white;" text="Administrator" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- ===== Summary cards ===== -->
+            <HBox spacing="14.0">
+               <children>
+                  <VBox spacing="2.0" styleClass="inv-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="TOTAL ITEMS" />
+                        <Label fx:id="totalItemsLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="TOTAL UNITS" />
+                        <Label fx:id="totalUnitsLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="STOCK VALUE (LKR)" />
+                        <Label fx:id="stockValueLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card,inv-card-warn" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="LOW STOCK" />
+                        <Label fx:id="lowStockLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card,inv-card-danger" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="OUT OF STOCK" />
+                        <Label fx:id="outOfStockLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- ===== Toolbar ===== -->
+            <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="furniture-toolbar">
+               <children>
+                  <TextField fx:id="searchField" prefHeight="40.0" prefWidth="260.0" promptText="Search by code, name or brand..." styleClass="furniture-search" />
+                  <ComboBox fx:id="filterCategoryComboBox" prefHeight="38.0" prefWidth="170.0" promptText="All Categories" styleClass="furniture-combo" />
+                  <ComboBox fx:id="filterLevelComboBox" prefHeight="38.0" prefWidth="150.0" promptText="All Stock" styleClass="furniture-combo" />
+                  <Button fx:id="refreshBtn" mnemonicParsing="false" onAction="#clickRefresh" prefHeight="40.0" prefWidth="110.0" styleClass="furniture-btn-dark" text="Refresh" />
+               </children>
+            </HBox>
+
+            <!-- ===== Stock table (takes the leftover height) ===== -->
+            <VBox minHeight="0.0" spacing="6.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <TableView fx:id="inventoryTable" styleClass="furniture-table" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colCode" prefWidth="80.0" text="Code" />
+                        <TableColumn fx:id="colName" prefWidth="190.0" text="Name" />
+                        <TableColumn fx:id="colCategory" prefWidth="140.0" text="Category" />
+                        <TableColumn fx:id="colBrand" prefWidth="130.0" text="Brand" />
+                        <TableColumn fx:id="colQty" prefWidth="90.0" text="In Stock" />
+                        <TableColumn fx:id="colReorder" prefWidth="100.0" text="Reorder Lvl" />
+                        <TableColumn fx:id="colCost" prefWidth="120.0" text="Cost (LKR)" />
+                        <TableColumn fx:id="colValue" prefWidth="130.0" text="Value (LKR)" />
+                        <TableColumn fx:id="colLevel" prefWidth="130.0" text="Stock Level" />
+                     </columns>
+                  </TableView>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label fx:id="tableInfoLabel" styleClass="furniture-showing-label" text="Showing 0 entries" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="alertLabel" styleClass="furniture-showing-label" text="" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <!-- ===== Adjust stock + history ===== -->
+            <HBox minHeight="190.0" prefHeight="190.0" spacing="16.0">
+               <children>
+                  <VBox prefWidth="620.0" spacing="8.0" styleClass="furniture-detail-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="furniture-detail-heading" text="Adjust Stock" />
+                        <Label fx:id="selectedItemLabel" styleClass="inv-selected-label" text="Select an item from the table" />
+                        <GridPane hgap="12.0" vgap="8.0">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="LEFT" minWidth="70.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                              <ColumnConstraints halignment="LEFT" minWidth="70.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label styleClass="furniture-form-label" text="Action" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <ComboBox fx:id="adjustTypeComboBox" maxWidth="Infinity" styleClass="furniture-combo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                              <Label fx:id="qtyFieldLabel" styleClass="furniture-form-label" text="Quantity" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                              <TextField fx:id="adjustQtyField" promptText="Units" styleClass="furniture-field" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Reason" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <TextField fx:id="reasonField" promptText="e.g. Damaged, stock count, returned" styleClass="furniture-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                              <Label styleClass="furniture-form-label" text="Reorder Lvl" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <HBox spacing="8.0" GridPane.columnIndex="3" GridPane.rowIndex="1">
+                                 <children>
+                                    <TextField fx:id="reorderField" prefWidth="80.0" styleClass="furniture-field" HBox.hgrow="ALWAYS" />
+                                    <Button fx:id="saveReorderBtn" mnemonicParsing="false" onAction="#clickSaveReorder" styleClass="furniture-btn-dark" text="Save Level" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </GridPane>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Button fx:id="applyBtn" mnemonicParsing="false" onAction="#clickApply" prefWidth="120.0" styleClass="furniture-save-btn" text="Apply" />
+                              <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#clickClear" prefWidth="120.0" styleClass="furniture-clear-btn" text="Clear" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox prefWidth="520.0" spacing="6.0" styleClass="furniture-detail-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-history-title" text="Stock History" />
+                        <TableView fx:id="historyTable" styleClass="furniture-table" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colHDate" prefWidth="130.0" text="Date" />
+                              <TableColumn fx:id="colHType" prefWidth="80.0" text="Type" />
+                              <TableColumn fx:id="colHChange" prefWidth="70.0" text="Change" />
+                              <TableColumn fx:id="colHAfter" prefWidth="70.0" text="After" />
+                              <TableColumn fx:id="colHReason" prefWidth="170.0" text="Reason" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

@@ -1,0 +1,376 @@
+/* ==========================================================
+   Furniture.css  –  Furniture Management (main section only)
+   Excludes: sidebar + header banner
+   Load AFTER Customer.css / dashboard.css / Category.css
+   Layout: banner > toolbar > table > details panel (bottom)
+   ========================================================== */
+
+/* ---------- Palette ----------
+   Page bg      #F5E8D8     Card bg     #FDF6EE
+   Dark brown   #321A0B     Mid brown   #5A3A24
+   Tan accent   #98704F     Border      #EADBC8
+   Orange       #E8962E     Red         #E5453A
+   Green        #2E7D32 on #E3F0D5
+   ----------------------------------------------------------- */
+
+/* ===== TOOLBAR (search / category / refresh / add new) ===== */
+.furniture-toolbar {
+    -fx-alignment: CENTER_LEFT;
+}
+
+.furniture-search {
+    -fx-background-color: #FDF6EE;
+    -fx-background-radius: 10;
+    -fx-border-color: #EADBC8;
+    -fx-border-radius: 10;
+    -fx-padding: 8 14 8 14;
+    -fx-font-size: 13px;
+    -fx-text-fill: #321A0B;
+    -fx-prompt-text-fill: #A8957F;
+}
+
+.furniture-search:focused {
+    -fx-border-color: #98704F;
+    -fx-effect: dropshadow(gaussian, rgba(152,112,79,0.30), 6, 0, 0, 0);
+}
+
+.furniture-combo {
+    -fx-background-color: #FDF6EE;
+    -fx-background-radius: 10;
+    -fx-border-color: #EADBC8;
+    -fx-border-radius: 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #321A0B;
+    -fx-prompt-text-fill: #A8957F;
+}
+
+.furniture-combo:focused,
+.furniture-combo:showing {
+    -fx-border-color: #98704F;
+}
+
+.furniture-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.furniture-combo .arrow {
+    -fx-background-color: #5A3A24;
+}
+
+.furniture-combo .list-cell {
+    -fx-text-fill: #321A0B;
+    -fx-background-color: transparent;
+    -fx-padding: 6 10 6 10;
+}
+
+.furniture-combo .combo-box-popup .list-view {
+    -fx-background-color: #FDF6EE;
+    -fx-border-color: #EADBC8;
+}
+
+.furniture-combo .list-cell:filled:hover,
+.furniture-combo .list-cell:filled:selected {
+    -fx-background-color: #EADBC8;
+    -fx-text-fill: #321A0B;
+}
+
+/* Dark brown buttons: Refresh, Add New Furniture */
+.furniture-btn-dark {
+    -fx-background-color: #5A3A24;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(50,26,11,0.25), 6, 0, 0, 2);
+}
+
+.furniture-btn-dark:hover {
+    -fx-background-color: #321A0B;
+}
+
+.furniture-btn-dark:pressed {
+    -fx-background-color: #24120A;
+    -fx-translate-y: 1;
+}
+
+/* ===== TABLE CARD (compact so the bottom panel fits) ===== */
+.furniture-table {
+    -fx-background-color: #FDF6EE;
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-padding: 6;
+    -fx-effect: dropshadow(gaussian, rgba(90,58,36,0.12), 10, 0, 0, 2);
+    -fx-fixed-cell-size: 50;               /* was 66 */
+}
+
+.furniture-table .column-header-background {
+    -fx-background-color: #F3E2CC;
+    -fx-background-radius: 8 8 0 0;
+    -fx-pref-height: 40;                   /* was 46 */
+}
+
+.furniture-table .column-header,
+.furniture-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-size: 40;                          /* was 46 */
+}
+
+.furniture-table .column-header .label {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.furniture-table .table-row-cell {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #F0E3D2 transparent;
+    -fx-text-background-color: #321A0B;
+}
+
+.furniture-table .table-row-cell:odd {
+    -fx-background-color: transparent;
+}
+
+.furniture-table .table-row-cell:hover {
+    -fx-background-color: #F8EBDA;
+}
+
+.furniture-table .table-row-cell:selected {
+    -fx-background-color: #EFD9BF;
+}
+
+.furniture-table .table-row-cell:selected .text,
+.furniture-table .table-row-cell:selected .table-cell {
+    -fx-fill: #321A0B;
+    -fx-text-fill: #321A0B;
+}
+
+.furniture-table .table-cell {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8 0 8;
+    -fx-font-size: 14px;
+    -fx-text-fill: #321A0B;
+    -fx-border-color: transparent;
+}
+
+.furniture-table .placeholder .label {
+    -fx-text-fill: #98704F;
+    -fx-font-size: 14px;
+}
+
+/* Scrollbars */
+.furniture-table .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.furniture-table .scroll-bar .thumb {
+    -fx-background-color: #D8C0A4;
+    -fx-background-radius: 6;
+}
+
+.furniture-table .scroll-bar .increment-button,
+.furniture-table .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+/* Furniture image inside a table cell */
+.furniture-thumb {
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 1);
+}
+
+/* ===== STATUS BADGES (use in Status column cell factory) ===== */
+.status-badge {
+    -fx-background-radius: 14;
+    -fx-padding: 4 14 4 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.status-in-stock {
+    -fx-background-color: #E3F0D5;
+    -fx-text-fill: #2E7D32;
+}
+
+.status-low-stock {
+    -fx-background-color: #FFF0CC;
+    -fx-text-fill: #B26A00;
+}
+
+.status-out-of-stock {
+    -fx-background-color: #FBDDD9;
+    -fx-text-fill: #C62828;
+}
+
+/* ===== ACTION ICON BUTTONS (view / edit / delete) ===== */
+.action-btn {
+    -fx-background-radius: 7;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+    -fx-padding: 0;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-cursor: hand;
+}
+
+.action-view   { -fx-background-color: #5A3A24; }
+.action-edit   { -fx-background-color: #E8962E; }
+.action-delete { -fx-background-color: #E5453A; }
+
+.action-view:hover   { -fx-background-color: #321A0B; }
+.action-edit:hover   { -fx-background-color: #CF7F1B; }
+.action-delete:hover { -fx-background-color: #C9302C; }
+
+/* ===== PAGINATION FOOTER ===== */
+.furniture-showing-label {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 13px;
+}
+
+.page-btn {
+    -fx-background-color: #F3E2CC;
+    -fx-background-radius: 6;
+    -fx-text-fill: #5A3A24;
+    -fx-min-width: 34;
+    -fx-min-height: 34;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+
+.page-btn:hover {
+    -fx-background-color: #EACFAE;
+}
+
+.page-btn-active {
+    -fx-background-color: #321A0B;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ===== FURNITURE DETAILS PANEL (bottom, horizontal card) ===== */
+.furniture-detail-card {
+    -fx-background-color: #FDF6EE;
+    -fx-background-radius: 12;
+    -fx-border-color: #EADBC8;
+    -fx-border-radius: 12;
+    -fx-padding: 10 16 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(90,58,36,0.12), 10, 0, 0, 2);
+}
+
+.furniture-detail-heading {
+    -fx-text-fill: #321A0B;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* Image upload area */
+.furniture-image-box {
+    -fx-background-color: #F3E2CC;
+    -fx-background-radius: 10;
+    -fx-border-color: #E4CFB4;
+    -fx-border-radius: 10;
+    -fx-border-style: dashed;
+    -fx-padding: 8;
+    -fx-cursor: hand;
+}
+
+.furniture-image-box:hover {
+    -fx-background-color: #EFD9BF;
+}
+
+.furniture-image-box .label {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 12px;
+}
+
+.furniture-upload-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 12px;
+    -fx-cursor: hand;
+}
+
+.furniture-upload-btn:hover {
+    -fx-underline: true;
+}
+
+/* Form labels + inputs */
+.furniture-form-label {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.furniture-field {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6;
+    -fx-border-color: #E4D6C4;
+    -fx-border-radius: 6;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: #321A0B;
+    -fx-prompt-text-fill: #B5A592;
+}
+
+.furniture-field:focused {
+    -fx-border-color: #98704F;
+    -fx-effect: dropshadow(gaussian, rgba(152,112,79,0.30), 6, 0, 0, 0);
+}
+
+.furniture-field:disabled,
+.furniture-field:readonly {
+    -fx-background-color: #F6EEE3;
+    -fx-opacity: 1;
+}
+
+/* Detail panel comboboxes: white fill like the text fields */
+.furniture-detail-card .furniture-combo {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6;
+    -fx-border-color: #E4D6C4;
+    -fx-border-radius: 6;
+}
+
+/* ===== SAVE / UPDATE / CLEAR (stacked on the right) ===== */
+.furniture-save-btn,
+.furniture-update-btn,
+.furniture-clear-btn {
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+
+.furniture-save-btn   { -fx-background-color: #5A3A24; }
+.furniture-update-btn { -fx-background-color: #E8962E; }
+.furniture-clear-btn  { -fx-background-color: #E5453A; }
+
+.furniture-save-btn:hover   { -fx-background-color: #321A0B; }
+.furniture-update-btn:hover { -fx-background-color: #CF7F1B; }
+.furniture-clear-btn:hover  { -fx-background-color: #C9302C; }
+
+.furniture-save-btn:pressed,
+.furniture-update-btn:pressed,
+.furniture-clear-btn:pressed {
+    -fx-translate-y: 1;
+}
+
+.furniture-save-btn:disabled,
+.furniture-update-btn:disabled,
+.furniture-clear-btn:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* The old .furniture-detail-scroll / .furniture-detail-form rules were
+   removed: the bottom panel no longer scrolls. Add them back only if you
+   wrap the panel in a ScrollPane. */

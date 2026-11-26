@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.FurnitureController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Category.css" />
+      <URL value="@../css/Furniture.css" />
+      <URL value="@../css/PageBase.css" />
+   </stylesheets>
+   <left>
+      <fx:include source="Sidebar.fxml" userData="furniture" />
+   </left>
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="root" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <!-- ===== Banner ===== -->
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="110.0" prefHeight="110.0" spacing="15.0" styleClass="customer-banner" stylesheets="@../css/Customer.css">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;" text="Furniture Management" />
+                        <Label fx:id="descriptionLabel" style="-fx-font-size: 14px; -fx-text-fill: white;" text="Manage your furniture collection with ease" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <HBox fx:id="userProfileBox" alignment="CENTER" spacing="10.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                           <children>
+                              <Label fx:id="usernameLabel" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Admin" />
+                              <Label fx:id="roleLabel" style="-fx-text-fill: white;" text="Administrator" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- ===== Toolbar ===== -->
+            <HBox prefHeight="76.0" prefWidth="1115.0" spacing="20.0" styleClass="furniture-toolbar">
+               <children>
+                  <TextField fx:id="searchField" prefHeight="44.0" prefWidth="247.0" promptText="Search furniture by ID,name..." styleClass="furniture-search">
+                     <HBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                     </HBox.margin>
+                  </TextField>
+                  <ComboBox fx:id="filterCategoryComboBox" prefHeight="38.0" prefWidth="174.0" promptText="All Category" styleClass="furniture-combo">
+                     <HBox.margin>
+                        <Insets top="15.0" />
+                     </HBox.margin>
+                  </ComboBox>
+                  <Button fx:id="refreshBtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="118.0" styleClass="furniture-btn-dark" text="Refresh">
+                     <HBox.margin>
+                        <Insets top="10.0" />
+                     </HBox.margin>
+                  </Button>
+                  <Region prefHeight="64.0" prefWidth="305.0" HBox.hgrow="ALWAYS" />
+                  <Button fx:id="addNewFurnitureBtn" mnemonicParsing="false" prefHeight="42.0" prefWidth="160.0" styleClass="furniture-btn-dark" text="+ Add New Furniture">
+                     <HBox.margin>
+                        <Insets top="10.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+
+            <!-- ===== Table (takes all leftover height) ===== -->
+            <HBox fx:id="topSection" minHeight="0.0" prefHeight="230.0" prefWidth="1115.0" spacing="12.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox fx:id="tableContainer" spacing="6.0" HBox.hgrow="ALWAYS">
+                     <children>
+                        <TableView fx:id="furnitureTable" prefHeight="200.0" prefWidth="1115.0" styleClass="furniture-table" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="colFurnitureId" prefWidth="50.333343505859375" text="ID" />
+                              <TableColumn fx:id="colImage" prefWidth="100.66665649414062" text="Image" />
+                              <TableColumn fx:id="colName" prefWidth="111.00003051757812" text="Name" />
+                              <TableColumn fx:id="colCategory" prefWidth="135.99996948242188" text="Category" />
+                              <TableColumn fx:id="colBrand" prefWidth="140.6666259765625" text="Brand" />
+                              <TableColumn fx:id="colQuantity" prefWidth="102.0" text="QTY" />
+                              <TableColumn fx:id="colPrice" prefWidth="143.0" text="Price (LKR)" />
+                              <TableColumn fx:id="colStatus" prefWidth="149.6666259765625" text="Status" />
+                              <TableColumn fx:id="colActions" prefWidth="169.3333740234375" text="Action" />
+                           </columns>
+                        </TableView>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label fx:id="tableInfoLabel" styleClass="furniture-showing-label" text="Showing 0 entries" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="totalFurnitureLabel" styleClass="furniture-showing-label" text="Total: 0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- ===== Furniture Details (bottom) =====
+                 detailsContainer must stay a VBox: the controller declares it as VBox -->
+            <VBox fx:id="detailsContainer" minHeight="170.0" prefHeight="170.0" styleClass="furniture-detail-card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="20.0" VBox.vgrow="ALWAYS">
+                     <children>
+
+                        <Label prefWidth="90.0" styleClass="furniture-detail-heading" text="Furniture Details" wrapText="true" />
+
+                        <!-- Image preview + upload button -->
+                        <VBox alignment="CENTER" prefHeight="140.0" prefWidth="150.0" spacing="6.0" styleClass="furniture-image-box">
+                           <children>
+                              <ImageView fx:id="furnitureImageView" fitHeight="95.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true" />
+                              <Button fx:id="uploadImageBtn" mnemonicParsing="false" styleClass="furniture-upload-btn" text="Upload Image" />
+                           </children>
+                        </VBox>
+
+                        <!-- Form fields: 3 label/field pairs per row -->
+                        <GridPane hgap="15.0" vgap="10.0" HBox.hgrow="ALWAYS">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="LEFT" minWidth="80.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                              <ColumnConstraints halignment="LEFT" minWidth="80.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                              <ColumnConstraints halignment="LEFT" minWidth="80.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label styleClass="furniture-form-label" text="Furniture ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <TextField fx:id="furnitureIdField" editable="false" styleClass="furniture-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Name" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                              <TextField fx:id="furnitureNameField" styleClass="furniture-field" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Category" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                              <ComboBox fx:id="categoryComboBox" maxWidth="Infinity" styleClass="furniture-combo" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Brand" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <TextField fx:id="brandField" styleClass="furniture-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                              <Label styleClass="furniture-form-label" text="Quantity" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                              <TextField fx:id="quantityField" styleClass="furniture-field" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                              <Label styleClass="furniture-form-label" text="Price (LKR)" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                              <TextField fx:id="priceField" styleClass="furniture-field" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+
+                              <Label styleClass="furniture-form-label" text="Status" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <ComboBox fx:id="statusComboBox" maxWidth="Infinity" styleClass="furniture-combo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+
+                        <!-- Buttons -->
+                        <VBox alignment="CENTER" spacing="10.0">
+                           <children>
+                              <Button fx:id="saveBtn" mnemonicParsing="false" prefWidth="110.0" styleClass="furniture-save-btn" text="Save" />
+                              <Button fx:id="updateBtn" mnemonicParsing="false" prefWidth="110.0" styleClass="furniture-update-btn" text="Update" />
+                              <Button fx:id="clearBtn" mnemonicParsing="false" prefWidth="110.0" styleClass="furniture-clear-btn" text="Clear" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

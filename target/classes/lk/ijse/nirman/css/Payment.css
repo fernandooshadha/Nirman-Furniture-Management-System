@@ -1,0 +1,195 @@
+.order-root {
+    -fx-background-color: #F5E8D8;
+}
+
+.content-area {
+    -fx-background-color: #F5E8D8;
+}
+
+/* HEADER */
+.customer-banner {
+    -fx-background-color: linear-gradient(to right, #E8DBCA, #F9F5F0);
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+}
+
+.banner-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.banner-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: white;
+}
+
+.banner-user {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #321A0B;
+}
+
+.banner-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: #80634E;
+}
+
+/* LOGOUT BUTTON */
+.logout-Btn {
+    -fx-background-color: #321A0B;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.logout-Btn:hover {
+    -fx-background-color: #684329;
+}
+
+/* MAIN CARD */
+.order-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(50,26,11,0.08), 12, 0, 0, 3);
+}
+
+/* SECTION BOX */
+.section-box {
+    -fx-background-color: #FAF7F3;
+    -fx-background-radius: 12;
+    -fx-border-color: #E8DBCA;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+/* SECTION TITLES */
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+/* FORM LABELS */
+.form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #684329;
+}
+
+/* INPUT FIELDS */
+.order-field {
+    -fx-background-color: white;
+    -fx-border-color: #D8C5B2;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 9 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #321A0B;
+}
+
+.order-field:focused {
+    -fx-border-color: #8B5E3C;
+    -fx-border-width: 1.5;
+}
+
+.readonly-field {
+    -fx-background-color: #F0E9E1;
+    -fx-text-fill: #80634E;
+}
+
+/* TABLE */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E8DBCA;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E8DBCA;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #321A0B;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F0E9E1 transparent;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E8DBCA;
+    -fx-text-background-color: #321A0B;
+}
+
+.table-cell {
+    -fx-text-fill: #4B2D1B;
+    -fx-font-size: 12px;
+}
+
+/* COMBO BOX */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #D8C5B2;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+}
+
+.combo-box:focused {
+    -fx-border-color: #8B5E3C;
+}
+
+/* BUTTONS */
+.button {
+    -fx-background-color: #684329;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 10 18;
+}
+
+.button:hover {
+    -fx-background-color: #321A0B;
+}
+
+.button:pressed {
+    -fx-background-color: #241207;
+}
+
+/* PAYMENT ACTION BUTTONS */
+#recordPaymentBtn {
+    -fx-background-color: #321A0B;
+    -fx-text-fill: white;
+}
+
+#recordPaymentBtn:hover {
+    -fx-background-color: #684329;
+}
+
+#clearBtn {
+    -fx-background-color: #E8DBCA;
+    -fx-text-fill: #321A0B;
+}
+
+#clearBtn:hover {
+    -fx-background-color: #D8C5B2;
+}
+
+#backBtn {
+    -fx-background-color: #80634E;
+    -fx-text-fill: white;
+}

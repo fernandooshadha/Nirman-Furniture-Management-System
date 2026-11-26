@@ -1,0 +1,772 @@
+/* =====================================================================
+   dark.css - dark theme, added to the Scene by ThemeManager.
+
+   EVERY page after login has the style class "order-root" on its root
+   node (Dashboard, Cashier dashboard, Customer, Supplier, Category,
+   Furniture, Inventory, Delivery, Purchase, Report, Order, Payment,
+   Expenses, Profile, Settings). All page rules start with ".order-root".
+
+   Two rules make the theme reach every page:
+   1. A selector must be MORE specific than the page's own light rule
+      (hence the ".order-root " prefix on everything).
+   2. Colours must not be written inline (style="...") in the FXML, because
+      an inline style beats every stylesheet. Light colours that used to be
+      inline now live in PageBase.css; this file overrides them.
+   The sidebar and the pop-up lists (drop-downs, calendar) are not inside
+   .order-root, so those rules are unscoped and apply on every page.
+
+   Palette   page #1E1814   card #2A221C   panel #332A23   border #4A3D33
+             input #3B3028  text #EADFD3   muted #A89888   accent #C48A52
+   ===================================================================== */
+
+.order-root {
+    -fx-background-color: #1E1814;
+}
+
+/* ---------- base colours ----------
+   JavaFX derives most built-in control colours (scroll bars, list rows, tabs, check boxes...)
+   from -fx-base, so setting it here darkens everything we have not styled by hand. */
+.order-root,
+.combo-box-popup,
+.date-picker-popup,
+.context-menu {
+    -fx-base: #3B3028;
+    -fx-background: #1E1814;
+    -fx-control-inner-background: #2F2620;
+    -fx-control-inner-background-alt: #342A23;
+    -fx-text-background-color: #EADFD3;
+    -fx-accent: #C48A52;
+    -fx-focus-color: #C48A52;
+    -fx-faint-focus-color: transparent;
+    -fx-box-border: #5A4A3D;
+    -fx-text-box-border: #5A4A3D;
+}
+
+.order-root .content-area {
+    -fx-background-color: #1E1814;
+}
+
+/* ---------- text ---------- (generic first, specific after: same specificity, later wins) */
+.order-root .content-area .label {
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .content-area .form-label {
+    -fx-text-fill: #D9C7B4;
+}
+
+.order-root .content-area .section-title {
+    -fx-text-fill: white;
+}
+
+.order-root .content-area .expense-summary {
+    -fx-text-fill: #E0B98F;
+}
+
+.order-root .content-area .settings-note {
+    -fx-text-fill: #A89888;
+}
+
+.order-root .content-area .banner-title {
+    -fx-text-fill: #F3E6D6;
+}
+
+.order-root .content-area .banner-subtitle {
+    -fx-text-fill: #BFAE9C;
+}
+
+.order-root .content-area .banner-user {
+    -fx-text-fill: #F3E6D6;
+}
+
+.order-root .content-area .banner-role {
+    -fx-text-fill: #BFAE9C;
+}
+
+.order-root .check-box {
+    -fx-text-fill: #EADFD3;
+}
+
+/* ---------- surfaces ---------- */
+.order-root .customer-banner {
+    -fx-background-color: linear-gradient(to right, #3A2E26, #2A221C);
+}
+
+.order-root .order-card {
+    -fx-background-color: #2A221C;
+    -fx-border-color: #4A3D33;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0, 0, 3);
+}
+
+.order-root .section-box {
+    -fx-background-color: #332A23;
+    -fx-border-color: #4A3D33;
+}
+
+.order-root .summary-box {
+    -fx-background-color: #2F2620;
+}
+
+.order-root .summary-row {
+    -fx-border-color: transparent transparent #4A3D33 transparent;
+}
+
+/* ---------- inputs ---------- */
+.order-root .order-field,
+.order-root .combo-box,
+.order-root .date-picker {
+    -fx-control-inner-background: #3B3028;
+    -fx-background-color: #3B3028;
+    -fx-border-color: #5A4A3D;
+    -fx-text-fill: #F3E6D6;
+    -fx-prompt-text-fill: #8F7F70;
+}
+
+.order-root .order-field:focused,
+.order-root .combo-box:focused,
+.order-root .date-picker:focused {
+    -fx-border-color: #C48A52;
+}
+
+.order-root .readonly-field {
+    -fx-control-inner-background: #2F2620;
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #A89888;
+}
+
+.order-root .combo-box .list-cell {
+    -fx-text-fill: #F3E6D6;
+    -fx-background-color: transparent;
+}
+
+.order-root .combo-box-base .text-field,
+.order-root .date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F3E6D6;
+    -fx-prompt-text-fill: #8F7F70;
+}
+
+.order-root .combo-box-base .arrow-button .arrow,
+.order-root .date-picker .arrow-button .arrow {
+    -fx-background-color: #D9C7B4;
+}
+
+.order-root .text-area {
+    -fx-control-inner-background: #3B3028;
+    -fx-text-fill: #F3E6D6;
+    -fx-prompt-text-fill: #8F7F70;
+    -fx-border-color: #5A4A3D;
+}
+
+/* ---------- tables ---------- */
+.order-root .table-view {
+    -fx-background-color: #2F2620;
+    -fx-border-color: #4A3D33;
+}
+
+.order-root .table-view .column-header-background {
+    -fx-background-color: #4B2D1B;
+}
+
+.order-root .table-view .column-header .label {
+    -fx-text-fill: white;
+}
+
+.order-root .table-view .table-row-cell {
+    -fx-background-color: #2F2620;
+    -fx-border-color: transparent transparent #3E332B transparent;
+}
+
+.order-root .table-view .table-row-cell:odd {
+    -fx-background-color: #342A23;
+}
+
+.order-root .table-view .table-row-cell:hover {
+    -fx-background-color: #3E322A;
+}
+
+.order-root .table-view .table-row-cell:selected {
+    -fx-background-color: #5A4331;
+}
+
+.order-root .table-view .table-cell {
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+.order-root .table-view .placeholder .label {
+    -fx-text-fill: #A89888;
+}
+
+/* ---------- buttons ---------- */
+.order-root .btn-primary {
+    -fx-background-color: #C48A52;
+    -fx-text-fill: #1E1814;
+}
+
+.order-root .btn-primary:hover {
+    -fx-background-color: #D49A62;
+}
+
+.order-root .btn-secondary {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .btn-secondary:hover {
+    -fx-background-color: #5A4A3D;
+}
+
+.order-root .btn-ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: #C48A52;
+    -fx-text-fill: #E0B98F;
+}
+
+.order-root .btn-ghost:hover {
+    -fx-background-color: #3B3028;
+}
+
+.order-root .btn-danger {
+    -fx-background-color: #B5483A;
+    -fx-text-fill: white;
+}
+
+.order-root .btn-danger:hover {
+    -fx-background-color: #C9594A;
+}
+
+.order-root .logout-Btn {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: white;
+}
+
+.order-root .logout-Btn:hover {
+    -fx-background-color: #5A4A3D;
+}
+
+/* Payment.css styles these three buttons by id, and an id beats any class selector */
+.order-root #recordPaymentBtn {
+    -fx-background-color: #C48A52;
+    -fx-text-fill: #1E1814;
+}
+
+.order-root #clearBtn {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root #backBtn {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: #EADFD3;
+}
+
+/* ---------- combo box: arrow button and the inner editor ---------- */
+.order-root .combo-box-base .arrow-button {
+    -fx-background-color: #4A3D33;
+    -fx-background-radius: 0 7 7 0;
+}
+
+.order-root .combo-box-base .arrow-button:hover {
+    -fx-background-color: #5A4A3D;
+}
+
+.order-root .combo-box-base .text-field {
+    -fx-border-color: transparent;
+    -fx-background-insets: 0;
+    -fx-effect: none;
+}
+
+/* ---------- drop-down lists (open in their own popup window, so no .order-root here) ---------- */
+.combo-box-popup > .list-view {
+    -fx-background-color: #2F2620;
+    -fx-border-color: #5A4A3D;
+}
+
+.combo-box-popup > .list-view .list-cell {
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #EADFD3;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:hover {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:selected {
+    -fx-background-color: #5A4331;
+    -fx-text-fill: white;
+}
+
+/* ---------- date picker calendar popup ---------- */
+.date-picker-popup {
+    -fx-background-color: #2F2620;
+    -fx-border-color: #5A4A3D;
+}
+
+.date-picker-popup .month-year-pane {
+    -fx-background-color: #3B3028;
+}
+
+.date-picker-popup .spinner .label,
+.date-picker-popup .day-name-cell,
+.date-picker-popup .week-number-cell {
+    -fx-text-fill: #A89888;
+}
+
+.date-picker-popup .spinner .button .left-arrow,
+.date-picker-popup .spinner .button .right-arrow {
+    -fx-background-color: #EADFD3;
+}
+
+.date-picker-popup .day-cell {
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #EADFD3;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #4A3D33;
+}
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: #C48A52;
+    -fx-text-fill: #1E1814;
+}
+
+.date-picker-popup .day-cell.previous-month,
+.date-picker-popup .day-cell.next-month {
+    -fx-text-fill: #6F6154;
+}
+
+/* ---------- tab strip (Order: Current Order / Saved Orders) ---------- */
+.order-root .tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: #2A221C;
+    -fx-background-insets: 0;
+}
+
+.order-root .tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #3B3028;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.order-root .tab-pane > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #4A3D33;
+}
+
+.order-root .tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #5A4331;
+}
+
+.order-root .tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+.order-root .tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- scroll bars ---------- */
+.order-root .scroll-bar {
+    -fx-background-color: #2A221C;
+}
+
+.order-root .scroll-bar .thumb {
+    -fx-background-color: #5A4A3D;
+}
+
+.order-root .scroll-pane,
+.order-root .scroll-pane > .viewport,
+.order-root .scroll-pane .corner {
+    -fx-background-color: transparent;
+}
+
+/* ---------- sidebar ----------
+   Sidebar.fxml has no hard-coded colours, so it can follow the theme on EVERY page. */
+.sidebar {
+    -fx-background-color: #15100C;
+}
+
+.sidebar .sidebar-btn {
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #EADFD3;
+}
+
+.sidebar .sidebar-btn:hover {
+    -fx-background-color: #3E322A;
+}
+
+.sidebar .sidebar-btn.sidebar-btn-active {
+    -fx-background-color: #C48A52;
+    -fx-text-fill: #1E1814;
+}
+
+.sidebar .sidebar-btn.sidebar-btn-active:hover {
+    -fx-background-color: #D49A62;
+}
+
+.sidebar .sidebar-btn .sidebar-icon {
+    -fx-text-fill: #E0B98F;
+}
+
+.sidebar .sidebar-btn.sidebar-btn-active .sidebar-icon {
+    -fx-text-fill: #1E1814;
+}
+
+.sidebar .sidebar-scroll .scroll-bar .thumb {
+    -fx-background-color: #5A4A3D;
+}
+
+
+/* =====================================================================
+   REST OF THE PAGES
+   (Dashboard, Cashier, Customer, Supplier, Category, Furniture,
+    Inventory, Delivery, Purchase, Report, Profile)
+   Keep generic rules first: the specific class rules below have the same
+   specificity and must come later so they win.
+   ===================================================================== */
+
+/* the content area of these pages has the "root" class (light cream in Customer.css) */
+.order-root .root {
+    -fx-background-color: #1E1814;
+}
+
+/* default label colour (Customer.css makes every .label dark brown) */
+.order-root .label {
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .customer-label {
+    -fx-text-fill: #FFFFFF;
+}
+
+/* ---------- text fields / text areas ---------- */
+.order-root .text-field,
+.order-root .text-area {
+    -fx-control-inner-background: #3B3028;
+    -fx-background-color: #3B3028;
+    -fx-border-color: #5A4A3D;
+    -fx-text-fill: #F3E6D6;
+    -fx-prompt-text-fill: #8F7F70;
+}
+
+.order-root .text-field:focused,
+.order-root .text-area:focused {
+    -fx-border-color: #C48A52;
+}
+
+.order-root .text-field:disabled,
+.order-root .text-field:readonly {
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #A89888;
+}
+
+.order-root .text-area .content {
+    -fx-background-color: #3B3028;
+}
+
+/* editors inside combo boxes / date pickers stay transparent */
+.order-root .combo-box-base .text-field:readonly,
+.order-root .date-picker .text-field:readonly {
+    -fx-background-color: transparent;
+}
+
+/* ---------- cards and panels ---------- */
+.order-root .form-card,
+.order-root .purchase-section {
+    -fx-background-color: #2A221C;
+    -fx-border-color: #4A3D33;
+}
+
+.order-root .purchase-box {
+    -fx-border-color: #4A3D33;
+}
+
+.order-root .dashboard-card {
+    -fx-background-color: #2A221C;
+    -fx-background-radius: 12;
+    -fx-border-color: #4A3D33;
+    -fx-border-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0, 0, 3);
+}
+
+.order-root .inv-card,
+.order-root .furniture-detail-card {
+    -fx-background-color: #2A221C;
+    -fx-border-color: #4A3D33;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 10, 0, 0, 2);
+}
+
+.order-root .purchase-total-card {
+    -fx-background-color: #332A23;
+    -fx-border-color: #4A3D33;
+}
+
+/* ---------- dashboard / cashier ---------- */
+.order-root .stat-value {
+    -fx-text-fill: #E0B98F;
+}
+
+.order-root .stat-note {
+    -fx-text-fill: #A89888;
+}
+
+.order-root .card-heading {
+    -fx-text-fill: #F3E6D6;
+}
+
+.order-root .sales-bar {
+    -fx-bar-fill: #C48A52;
+}
+
+.order-root .chart-plot-background,
+.order-root .chart-legend {
+    -fx-background-color: transparent;
+}
+
+.order-root .chart-title,
+.order-root .chart-pie-label {
+    -fx-text-fill: #EADFD3;
+    -fx-fill: #EADFD3;
+}
+
+.order-root .axis {
+    -fx-tick-label-fill: #BFAE9C;
+}
+
+.order-root .axis-label {
+    -fx-text-fill: #BFAE9C;
+}
+
+.order-root .list-view {
+    -fx-background-color: #2F2620;
+    -fx-border-color: #4A3D33;
+}
+
+.order-root .list-view .list-cell {
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .list-view .list-cell:odd {
+    -fx-background-color: #342A23;
+}
+
+.order-root .list-view .list-cell:filled:selected {
+    -fx-background-color: #5A4331;
+    -fx-text-fill: white;
+}
+
+/* ---------- Customer / Supplier / Category ---------- */
+.order-root .customer-form-button {
+    -fx-background-color: #7A4A25;
+    -fx-text-fill: white;
+}
+
+.order-root .customer-form-button:hover {
+    -fx-background-color: #96602F;
+}
+
+.order-root .customer-clear-button {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .customer-clear-button:hover {
+    -fx-background-color: #5A4A3D;
+}
+
+.order-root .category-field {
+    -fx-background-color: #3B3028;
+    -fx-border-color: #5A4A3D;
+    -fx-text-fill: #F3E6D6;
+}
+
+.order-root .category-field:focused {
+    -fx-border-color: #C48A52;
+}
+
+.order-root .text-area.category-field .content {
+    -fx-background-color: #3B3028;
+}
+
+.order-root .category-label,
+.order-root .category-list-title {
+    -fx-text-fill: #EADFD3;
+}
+
+/* ---------- Furniture / Inventory / Delivery / Report ---------- */
+.order-root .furniture-search,
+.order-root .furniture-combo,
+.order-root .furniture-field {
+    -fx-background-color: #3B3028;
+    -fx-border-color: #5A4A3D;
+    -fx-text-fill: #F3E6D6;
+    -fx-prompt-text-fill: #8F7F70;
+}
+
+.order-root .furniture-search:focused,
+.order-root .furniture-field:focused,
+.order-root .furniture-combo:focused,
+.order-root .furniture-combo:showing {
+    -fx-border-color: #C48A52;
+}
+
+.order-root .furniture-field:disabled,
+.order-root .furniture-field:readonly {
+    -fx-background-color: #2F2620;
+    -fx-text-fill: #A89888;
+}
+
+.order-root .furniture-detail-card .furniture-combo {
+    -fx-background-color: #3B3028;
+    -fx-border-color: #5A4A3D;
+}
+
+.order-root .furniture-combo .arrow {
+    -fx-background-color: #D9C7B4;
+}
+
+.order-root .furniture-combo .list-cell {
+    -fx-text-fill: #F3E6D6;
+    -fx-background-color: transparent;
+}
+
+.order-root .furniture-form-label,
+.order-root .furniture-showing-label,
+.order-root .inv-selected-label {
+    -fx-text-fill: #D9C7B4;
+}
+
+.order-root .furniture-detail-heading,
+.order-root .inv-history-title,
+.order-root .inv-card-value {
+    -fx-text-fill: #F3E6D6;
+}
+
+.order-root .inv-card-title {
+    -fx-text-fill: #A89888;
+}
+
+.order-root .inv-card-warn .inv-card-value {
+    -fx-text-fill: #F0B955;
+}
+
+.order-root .inv-card-danger .inv-card-value {
+    -fx-text-fill: #F08A82;
+}
+
+.order-root .furniture-btn-dark {
+    -fx-background-color: #5A4331;
+    -fx-text-fill: white;
+}
+
+.order-root .furniture-btn-dark:hover {
+    -fx-background-color: #6E5240;
+}
+
+.order-root .furniture-upload-btn {
+    -fx-text-fill: #E0B98F;
+}
+
+.order-root .furniture-image-box {
+    -fx-background-color: #332A23;
+    -fx-border-color: #4A3D33;
+}
+
+.order-root .furniture-image-box:hover {
+    -fx-background-color: #3B3028;
+}
+
+.order-root .furniture-image-box .label {
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .page-btn {
+    -fx-background-color: #3B3028;
+    -fx-text-fill: #EADFD3;
+}
+
+.order-root .page-btn:hover {
+    -fx-background-color: #4A3D33;
+}
+
+.order-root .page-btn-active {
+    -fx-background-color: #C48A52;
+    -fx-text-fill: #1E1814;
+}
+
+/* status pills (Furniture, Inventory, Delivery) */
+.order-root .status-in-stock {
+    -fx-background-color: #23402A;
+    -fx-text-fill: #8FD19A;
+}
+
+.order-root .status-low-stock {
+    -fx-background-color: #4A3A1A;
+    -fx-text-fill: #F0B955;
+}
+
+.order-root .status-out-of-stock {
+    -fx-background-color: #4D2522;
+    -fx-text-fill: #F08A82;
+}
+
+/* stock in / out colours inside table cells (must beat ".table-cell" above) */
+.order-root .table-view .table-cell.inv-in {
+    -fx-text-fill: #6FCF7A;
+}
+
+.order-root .table-view .table-cell.inv-out {
+    -fx-text-fill: #F08A82;
+}
+
+/* ---------- tables: extra bits the shared table rules do not cover ---------- */
+.order-root .table-view .table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+.order-root .table-view .scroll-bar {
+    -fx-background-color: #2A221C;
+}
+
+.order-root .table-view .scroll-bar .thumb {
+    -fx-background-color: #5A4A3D;
+}
+
+/* Purchase table paints each header cell itself */
+.order-root .purchase-table .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: #5A4A3D;
+}
+
+/* ---------- Purchase ---------- */
+.order-root .purchase-total-label {
+    -fx-text-fill: white;
+}
+
+.order-root .purchase-total-amount {
+    -fx-text-fill: #F3E6D6;
+}
+
+/* ---------- Profile ---------- */
+.order-root .profile-avatar {
+    -fx-background-color: #3B3028;
+}
+
+.order-root .profile-role-badge {
+    -fx-background-color: #4A3D33;
+    -fx-text-fill: #E0B98F;
+}
+
+.order-root .profile-note {
+    -fx-background-color: #332A23;
+    -fx-text-fill: #D9C7B4;
+}

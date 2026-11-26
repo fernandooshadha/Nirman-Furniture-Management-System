@@ -1,0 +1,45 @@
+/* ==========================================================
+   Inventory.css – summary cards + adjustment panel.
+   Load AFTER Customer.css / dashboard.css / Category.css / Furniture.css
+   (table, toolbar, field and badge styles come from Furniture.css)
+   ========================================================== */
+
+.inv-card {
+    -fx-background-color: #FDF6EE;
+    -fx-background-radius: 12;
+    -fx-border-color: #EADBC8;
+    -fx-border-radius: 12;
+    -fx-padding: 10 16 10 16;
+    -fx-effect: dropshadow(gaussian, rgba(90,58,36,0.12), 10, 0, 0, 2);
+}
+
+.inv-card-title {
+    -fx-text-fill: #98704F;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.inv-card-value {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.inv-card-warn .inv-card-value { -fx-text-fill: #B26A00; }
+.inv-card-danger .inv-card-value { -fx-text-fill: #C62828; }
+
+.inv-selected-label {
+    -fx-text-fill: #5A3A24;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.inv-history-title {
+    -fx-text-fill: #321A0B;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.inv-in  { -fx-text-fill: #2E7D32; -fx-font-weight: bold; }
+.inv-out { -fx-text-fill: #C62828; -fx-font-weight: bold; }

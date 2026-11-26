@@ -1,0 +1,119 @@
+/* Category screen – extends Customer.css / dashboard.css */
+
+.category-field {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E8DBCA;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 13px;
+}
+
+.category-field:focused {
+    -fx-border-color: #8B5A2B;
+    -fx-effect: dropshadow(gaussian, rgba(139,90,43,0.25), 6, 0, 0, 0);
+}
+
+.text-area.category-field .content {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 6;
+}
+
+.category-label {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.category-list-title {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* Table */
+.category-table {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E8DBCA;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.category-table .column-header-background {
+    -fx-background-color: #321A0B;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.category-table .column-header,
+.category-table .filler {
+    -fx-background-color: transparent;
+    -fx-size: 36px;
+    -fx-border-color: transparent;
+}
+
+.category-table .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER-LEFT;
+}
+
+.category-table .table-row-cell {
+    -fx-cell-size: 34px;
+    -fx-text-fill: #321A0B;
+}
+
+.category-table .table-row-cell:odd {
+    -fx-background-color: #FBF5EC;
+}
+
+.category-table .table-row-cell:hover {
+    -fx-background-color: #F0DFC8;
+}
+
+.category-table .table-row-cell:selected {
+    -fx-background-color: #8B5A2B;
+}
+
+.category-table .table-row-cell:selected .text {
+    -fx-fill: #FFFFFF;
+}
+
+.category-table .table-cell {
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+/* Image preview */
+.category-image {
+    -fx-cursor: hand;
+}
+
+/* Disabled buttons */
+.customer-form-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Alerts / dialogs */
+.dialog-pane {
+    -fx-background-color: #FBF5EC;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #321A0B;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane > .button-bar > .container > .button {
+    -fx-background-color: #8B5A2B;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.dialog-pane > .button-bar > .container > .button:hover {
+    -fx-background-color: #321A0B;
+}

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<StackPane fx:id="rootPane" minHeight="720.0" minWidth="900.0" prefHeight="768.0" prefWidth="1366.0" styleClass="video-pane" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.RegisterController">
+   <stylesheets>
+      <URL value="@../css/register-user.css" />
+      <URL value="@../css/VideoPanel.css" />
+   </stylesheets>
+
+   <children>
+
+      <!-- Dark tint over the video -->
+      <Region styleClass="video-overlay-full" />
+
+      <!-- Brand mark (top-left) -->
+      <VBox alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" spacing="6.0" StackPane.alignment="TOP_LEFT">
+         <StackPane.margin>
+            <Insets left="36.0" top="26.0" />
+         </StackPane.margin>
+         <children>
+            <ImageView fitHeight="70.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/logo-without-bg.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="video-eyebrow" text="NIRMAN FURNITURE" />
+         </children>
+      </VBox>
+
+      <!-- Slogan (bottom) -->
+      <Label styleClass="video-slogan" text="Timeless furniture. Effortless management." StackPane.alignment="BOTTOM_CENTER">
+         <StackPane.margin>
+            <Insets bottom="24.0" />
+         </StackPane.margin>
+      </Label>
+
+      <!-- Registration card -->
+      <VBox fx:id="formPanel" alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="659.0" prefWidth="625.0" spacing="8.0" styleClass="register-form-panel">
+         <padding>
+            <Insets bottom="44.0" left="44.0" right="44.0" top="44.0" />
+         </padding>
+         <children>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-title" text="Create New Account">
+               <font>
+                  <Font size="22.0" />
+               </font>
+            </Text>
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="reg-subtitle" text="Register a new user to access the system" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-label" text="Username" />
+            <TextField fx:id="usernameField" prefHeight="26.0" prefWidth="502.0" promptText="Enter your username" styleClass="register-field" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-label" text="Full Name" />
+            <TextField fx:id="fullNameField" promptText="Enter your full name" styleClass="register-field" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-label" text="Email Address" />
+            <TextField fx:id="emailField" promptText="Enter your email address" styleClass="register-field" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-label" text="Password" />
+            <PasswordField fx:id="passwordField" promptText="Create a Password" styleClass="register-field" />
+            <Text strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-label" text="User Role" />
+            <ComboBox fx:id="roleComboBox" prefWidth="502.0" promptText="Select a user role" styleClass="register-field" />
+            <Text fx:id="messageText" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="register-error" />
+            <Button mnemonicParsing="false" onAction="#handleRegister" prefHeight="50.0" prefWidth="159.0" styleClass="register-primary-button" text="Create Account">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleClear" prefHeight="50.0" prefWidth="158.0" styleClass="register-secondary-button" text="Clear Fields" />
+            <Button mnemonicParsing="false" onAction="#handleBackToLogin" prefHeight="46.0" prefWidth="140.0" styleClass="register-link" text="Back to Login" />
+         </children>
+      </VBox>
+   </children>
+</StackPane>

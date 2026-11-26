@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.SettingController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Order.css" />
+      <URL value="@../css/Payment.css" />
+      <URL value="@../css/Expenses.css" />
+   </stylesheets>
+
+   <left>
+      <fx:include source="Sidebar.fxml" userData="setting" />
+   </left>
+
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="content-area">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <!-- Header banner -->
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="120.0" prefHeight="120.0" spacing="15.0" styleClass="customer-banner">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="banner-title" text="Settings" textFill="WHITE" />
+                        <Label styleClass="banner-subtitle" text="Choose how the system looks and what it tells you" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <VBox alignment="CENTER_LEFT" spacing="4.0">
+                     <children>
+                        <Label fx:id="usernameLabel" styleClass="banner-user" text="Admin" />
+                        <Label fx:id="roleLabel" styleClass="banner-role" text="Administrator" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- Main card -->
+            <VBox spacing="12.0" styleClass="order-card" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+               </padding>
+               <children>
+                  <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                     <children>
+
+                        <!-- Appearance -->
+                        <VBox prefWidth="480.0" spacing="12.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Appearance" />
+                              <GridPane hgap="12.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="80.0" prefWidth="90.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Theme" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="themeCombo" maxWidth="1.7976931348623157E308" promptText="Select theme" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                 </children>
+                              </GridPane>
+                              <Label styleClass="settings-note" text="The sidebar and drop-down menus are dark on every page. The page content is dark on Order, Payment, Expenses and Settings; the other pages keep the light look for now." wrapText="true" />
+                           </children>
+                        </VBox>
+
+                        <!-- Notifications -->
+                        <VBox prefWidth="480.0" spacing="12.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <padding>
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="section-title" text="Notifications" />
+                              <CheckBox fx:id="notifyCheck" mnemonicParsing="false" styleClass="settings-check" text="Show a low-stock alert when I sign in" />
+                              <CheckBox fx:id="emailCheck" mnemonicParsing="false" styleClass="settings-check" text="Email notifications" />
+                              <Label styleClass="settings-note" text="Email sending is not set up yet. This choice is saved and will be used when it is." wrapText="true" />
+                              <HBox>
+                                 <children>
+                                    <Button fx:id="checkStockBtn" mnemonicParsing="false" onAction="#handleCheckStock" styleClass="btn-secondary" text="Check low stock now" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+
+                  <HBox alignment="CENTER_LEFT" spacing="12.0">
+                     <children>
+                        <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSave" styleClass="btn-primary" text="Save Preferences" />
+                        <Button fx:id="resetBtn" mnemonicParsing="false" onAction="#handleReset" styleClass="btn-secondary" text="Reset" />
+                        <Label fx:id="statusLabel" styleClass="expense-summary" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

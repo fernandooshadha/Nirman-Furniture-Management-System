@@ -1,0 +1,83 @@
+/* =========================================
+   NIRMAN FURNITURE - INTRO SCREEN
+   ========================================= */
+
+.intro-root {
+    -fx-background-color: #140D08;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Used only if the video cannot be played */
+.intro-fallback {
+    -fx-background-image: url("../images/showroom.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+.intro-overlay {
+    -fx-background-color: linear-gradient(to right,
+        rgba(16, 9, 4, 0.90) 0%,
+        rgba(16, 9, 4, 0.60) 50%,
+        rgba(16, 9, 4, 0.15) 100%);
+}
+
+.accent-line {
+    -fx-background-color: #D9A441;
+    -fx-background-radius: 2px;
+}
+
+.intro-eyebrow {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #D9A441;
+}
+
+.intro-title {
+    -fx-font-size: 68px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-line-spacing: 4px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 18, 0.2, 0, 4);
+}
+
+.intro-slogan {
+    -fx-font-size: 22px;
+    -fx-text-fill: #F0E1CC;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 10, 0.2, 0, 2);
+}
+
+.continue-btn {
+    -fx-background-color: #704321;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 14px 48px;
+    -fx-background-radius: 32px;
+    -fx-border-color: rgba(255, 255, 255, 0.55);
+    -fx-border-radius: 32px;
+    -fx-border-width: 1.2px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 16, 0.2, 0, 5);
+}
+
+.continue-btn:hover {
+    -fx-background-color: #8C5629;
+    -fx-scale-x: 1.04;
+    -fx-scale-y: 1.04;
+}
+
+.continue-btn:pressed {
+    -fx-background-color: #5A3419;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.continue-btn:focused {
+    -fx-border-color: #D9A441;
+}
+
+.intro-footer {
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(240, 225, 204, 0.75);
+}

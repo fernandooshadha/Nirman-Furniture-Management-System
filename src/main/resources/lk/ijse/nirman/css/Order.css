@@ -1,0 +1,236 @@
+/* ===== Order.css : Order Management screen ===== */
+
+/* ---------- Palette ----------
+   background  #F5E8D8     card       #FBF5EE
+   border      #E6D6C4     input bdr  #D6C4B5
+   brown       #4B2D1B     brown-hov  #6B4430
+   text        #3A2A1E     muted      #8A7566
+------------------------------- */
+
+.order-root {
+    -fx-background-color: #F5E8D8;
+    -fx-font-family: "Segoe UI", "Roboto", "Arial";
+}
+
+.content-area {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Banner ---------- */
+.banner-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.banner-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+}
+
+.banner-user {
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.banner-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Main card ---------- */
+.order-card {
+    -fx-background-color: #FBF5EE;
+    -fx-background-radius: 10;
+    -fx-border-color: #E6D6C4;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(75, 45, 27, 0.10), 10, 0, 0, 2);
+}
+
+/* ---------- Form sections ---------- */
+.section-box {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E6D6C4;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+}
+
+.section-title {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 6;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 18 6 18;
+}
+
+.form-label {
+    -fx-text-fill: #3A2A1E;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* ---------- Inputs ---------- */
+.order-field {
+    -fx-pref-height: 36px;
+    -fx-font-size: 14px;
+    -fx-padding: 6 12 6 12;
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-prompt-text-fill: #B5A394;
+}
+
+.order-field:focused {
+    -fx-border-color: #4B2D1B;
+    -fx-effect: dropshadow(gaussian, rgba(75, 45, 27, 0.25), 6, 0, 0, 0);
+}
+
+.readonly-field {
+    -fx-background-color: #F3EBE2;
+    -fx-text-fill: #6B5444;
+    -fx-opacity: 1;
+}
+
+/* ---------- Summary ---------- */
+.summary-box {
+    -fx-background-color: #FFF9F2;
+}
+
+.summary-row {
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 6 4 6 4;
+    -fx-border-color: transparent transparent #EADCCB transparent;
+}
+
+.summary-row .label {
+    -fx-text-fill: #3A2A1E;
+    -fx-font-size: 13px;
+}
+
+.summary-total {
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14 10 14;
+}
+
+.summary-total-text {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Table ---------- */
+.order-table {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #E6D6C4;
+    -fx-border-radius: 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.order-table .column-header-background {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.order-table .column-header,
+.order-table .filler {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+    -fx-border-color: transparent;
+}
+
+.order-table .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.order-table .table-row-cell {
+    -fx-cell-size: 36px;
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F0E5D8 transparent;
+}
+
+.order-table .table-row-cell:odd {
+    -fx-background-color: #FDF9F4;
+}
+
+.order-table .table-row-cell:hover {
+    -fx-background-color: #F7EBDD;
+}
+
+.order-table .table-row-cell:selected {
+    -fx-background-color: #E9D3BD;
+}
+
+.order-table .table-row-cell:selected .text {
+    -fx-fill: #3A2A1E;
+}
+
+.order-table .table-cell {
+    -fx-text-fill: #3A2A1E;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 10 0 10;
+}
+
+.order-table .placeholder .label {
+    -fx-text-fill: #8A7566;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+    -fx-pref-height: 36px;
+    -fx-min-width: 90px;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 0 18 0 18;
+}
+
+.btn-primary {
+    -fx-background-color: #4B2D1B;
+    -fx-text-fill: white;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #6B4430;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #3A2113;
+}
+
+.btn-secondary {
+    -fx-background-color: #D9B99B;
+    -fx-text-fill: #3A2113;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #CFA77F;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-border-color: #4B2D1B;
+    -fx-text-fill: #4B2D1B;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: #F0E1D0;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled {
+    -fx-opacity: 0.5;
+}

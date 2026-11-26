@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<StackPane fx:id="videoPane" minHeight="600.0" minWidth="900.0" prefHeight="768.0" prefWidth="1366.0" styleClass="video-pane" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.LoginController">
+   <stylesheets>
+      <URL value="@../css/login.css" />
+      <URL value="@../css/VideoPanel.css" />
+   </stylesheets>
+
+   <children>
+
+      <!-- Dark tint over the video -->
+      <Region styleClass="video-overlay-full" />
+
+      <!-- Brand mark (top-left) -->
+      <VBox alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" spacing="6.0" StackPane.alignment="TOP_LEFT">
+         <StackPane.margin>
+            <Insets left="36.0" top="26.0" />
+         </StackPane.margin>
+         <children>
+            <ImageView fitHeight="70.0" fitWidth="130.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/logo-without-bg.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="video-eyebrow" text="NIRMAN FURNITURE" />
+         </children>
+      </VBox>
+
+      <!-- Slogan (bottom) -->
+      <Label styleClass="video-slogan" text="Timeless furniture. Effortless management." StackPane.alignment="BOTTOM_CENTER">
+         <StackPane.margin>
+            <Insets bottom="24.0" />
+         </StackPane.margin>
+      </Label>
+
+      <!-- Login card -->
+      <VBox alignment="TOP_LEFT" maxHeight="-Infinity" maxWidth="440.0" spacing="8.0" styleClass="login-card">
+         <padding>
+            <Insets bottom="44.0" left="44.0" right="44.0" top="44.0" />
+         </padding>
+         <children>
+            <Text styleClass="title-text" text="Welcome Back !" />
+            <Text styleClass="subtitle-text" text="Sign in to your account to continue">
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </Text>
+
+            <Label styleClass="field-label" text="Username" />
+            <TextField fx:id="usernameField" promptText="Enter your username">
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
+            </TextField>
+
+            <Label styleClass="field-label" text="Password" />
+            <PasswordField fx:id="passwordField" promptText="Enter your password" />
+
+            <CheckBox mnemonicParsing="false" text="Remember me">
+               <VBox.margin>
+                  <Insets bottom="14.0" top="10.0" />
+               </VBox.margin>
+            </CheckBox>
+
+            <Button fx:id="loginBtn" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clickLoginBtn" styleClass="button-login" text="Login" />
+
+            <Label fx:id="messageLabel" maxWidth="1.7976931348623157E308" styleClass="message-label" wrapText="true" />
+            <Button fx:id="handleBackToMainMenu" layoutX="54.0" layoutY="377.0" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#clickBackToMenuBtn" styleClass="back-menu-button" text="Back to menu" />
+         </children>
+      </VBox>
+   </children>
+</StackPane>

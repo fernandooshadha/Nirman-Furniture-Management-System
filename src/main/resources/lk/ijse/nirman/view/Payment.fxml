@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.PaymentController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Order.css" />
+      <URL value="@../css/Payment.css" />
+   </stylesheets>
+
+   <left>
+      <fx:include source="Sidebar.fxml" userData="payment" />
+   </left>
+
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="content-area" stylesheets="@../css/Order.css">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <!-- Header banner -->
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="120.0" prefHeight="120.0" spacing="15.0" styleClass="customer-banner">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" styleClass="banner-title" text="Payment Management" textFill="WHITE" />
+                        <Label fx:id="descriptionLabel" styleClass="banner-subtitle" text="Complete the Payment for the Order" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <VBox alignment="CENTER_LEFT" spacing="4.0">
+                     <children>
+                        <Label fx:id="usernameLabel" styleClass="banner-user" text="Admin" />
+                        <Label fx:id="roleLabel" styleClass="banner-role" text="Administrator" />
+                     </children>
+                  </VBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- Payment card -->
+            <VBox fx:id="orderSection" spacing="12.0" styleClass="order-card" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="12.0" left="14.0" right="14.0" top="12.0" />
+               </padding>
+               <children>
+                  <HBox spacing="15.0" VBox.vgrow="ALWAYS">
+                     <children>
+
+                        <!-- LEFT: order details -->
+                        <VBox prefWidth="560.0" spacing="10.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="section-title" text="Order Details" />
+                              <GridPane hgap="12.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="90.0" prefWidth="100.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Order ID" GridPane.rowIndex="0" />
+                                    <HBox spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                       <children>
+                                          <ComboBox fx:id="orderIdField" maxWidth="Infinity" onAction="#handleLoadOrder" promptText="Select or search order (number / customer)" styleClass="order-field" HBox.hgrow="ALWAYS" />
+                                          <Button fx:id="loadBtn" mnemonicParsing="false" onAction="#handleLoadOrder" styleClass="btn-secondary" text="Load" />
+                                       </children>
+                                    </HBox>
+
+                                    <Label styleClass="form-label" text="Customer" GridPane.rowIndex="1" />
+                                    <TextField fx:id="customerField" editable="false" styleClass="order-field, readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="form-label" text="Order Date" GridPane.rowIndex="2" />
+                                    <TextField fx:id="orderDateField" editable="false" styleClass="order-field, readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                    <Label styleClass="form-label" text="Status" GridPane.rowIndex="3" />
+                                    <TextField fx:id="statusField" editable="false" styleClass="order-field, readonly-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                 </children>
+                              </GridPane>
+
+                              <TableView fx:id="itemTable" styleClass="order-table" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colNo" prefWidth="45.0" text="#" />
+                                    <TableColumn fx:id="colItem" prefWidth="175.0" text="Item" />
+                                    <TableColumn fx:id="colQty" prefWidth="75.0" text="Quantity" />
+                                    <TableColumn fx:id="colUnitPrice" prefWidth="115.0" text="Unit Price" />
+                                    <TableColumn fx:id="colLineTotal" prefWidth="115.0" text="Total" />
+                                 </columns>
+                              </TableView>
+
+                              <GridPane hgap="12.0" vgap="6.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="120.0" prefWidth="140.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Order Total" GridPane.rowIndex="0" />
+                                    <Label fx:id="totalLabel" styleClass="form-label" text="Rs. 0.00" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <Label styleClass="form-label" text="Already Paid" GridPane.rowIndex="1" />
+                                    <Label fx:id="paidLabel" styleClass="form-label" text="Rs. 0.00" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label styleClass="section-title" text="Balance" GridPane.rowIndex="2" />
+                                    <Label fx:id="balanceLabel" styleClass="section-title" text="Rs. 0.00" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                 </children>
+                              </GridPane>
+                           </children>
+                           <padding>
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                           </padding>
+                        </VBox>
+
+                        <!-- RIGHT: payment form + history -->
+                        <VBox prefWidth="520.0" spacing="10.0" styleClass="section-box" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="section-title" text="Payment Information" />
+                              <GridPane hgap="12.0" vgap="10.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="110.0" prefWidth="130.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <Label styleClass="form-label" text="Payment Method" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="methodCombo" maxWidth="1.7976931348623157E308" promptText="Select method" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                    <Label styleClass="form-label" text="Amount" GridPane.rowIndex="1" />
+                                    <TextField fx:id="amountField" promptText="125000.00" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="form-label" text="Payment Date" GridPane.rowIndex="2" />
+                                    <TextField fx:id="paymentDateField" promptText="2026-11-24" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                    <Label styleClass="form-label" text="Reference No" GridPane.rowIndex="3" />
+                                    <TextField fx:id="referenceField" promptText="Optional (auto-generated if empty)" styleClass="order-field" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                 </children>
+                              </GridPane>
+
+                              <HBox alignment="CENTER_LEFT" spacing="12.0">
+                                 <children>
+                                    <Button fx:id="recordBtn" mnemonicParsing="false" onAction="#handleRecordPayment" styleClass="btn-primary" text="Record Payment" />
+                                    <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#handleClear" styleClass="btn-secondary" text="Clear" />
+                                    <Button fx:id="backBtn" mnemonicParsing="false" onAction="#handleBack" styleClass="btn-ghost" text="Back" />
+                                 </children>
+                              </HBox>
+
+                              <Label styleClass="section-title" text="Payment History" />
+                              <TableView fx:id="historyTable" styleClass="order-table" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colHDate" prefWidth="130.0" text="Date" />
+                                    <TableColumn fx:id="colHMethod" prefWidth="105.0" text="Method" />
+                                    <TableColumn fx:id="colHAmount" prefWidth="105.0" text="Amount" />
+                                    <TableColumn fx:id="colHRef" prefWidth="150.0" text="Reference" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                           <padding>
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
