@@ -1,0 +1,64 @@
+/* Shared sidebar – used by every page via Sidebar.fxml */
+
+.sidebar {
+    -fx-background-color: #321A0B;
+}
+
+.sidebar-scroll,
+.sidebar-scroll > .viewport,
+.sidebar-menu {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+.sidebar-scroll {
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.sidebar-scroll .scroll-bar:vertical {
+    -fx-pref-width: 6;
+    -fx-background-color: transparent;
+}
+
+.sidebar-scroll .scroll-bar .thumb {
+    -fx-background-color: #6B4A33;
+    -fx-background-radius: 4;
+}
+
+.sidebar-scroll .scroll-bar .increment-button,
+.sidebar-scroll .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-pref-width: 0;
+}
+
+/* Buttons: identical size, left aligned, icon column + text */
+.sidebar-btn {
+    -fx-background-color: #E8DBCA;
+    -fx-text-fill: #4B2D1B;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-graphic-text-gap: 12;
+    -fx-padding: 0 0 0 16;
+    -fx-cursor: hand;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: #D6BFA5;
+}
+
+.sidebar-btn-active,
+.sidebar-btn-active:hover {
+    -fx-background-color: #F1D2AC;
+}
+
+.sidebar-icon {
+    -fx-text-fill: #4B2D1B;
+    -fx-font-size: 14px;
+    -fx-min-width: 20;
+    -fx-pref-width: 20;
+    -fx-alignment: CENTER;
+}

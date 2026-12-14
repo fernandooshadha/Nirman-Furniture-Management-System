@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.DeliveryController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Category.css" />
+      <URL value="@../css/Furniture.css" />
+      <URL value="@../css/Inventory.css" />
+      <URL value="@../css/PageBase.css" />
+   </stylesheets>
+   <left>
+      <fx:include source="Sidebar.fxml" userData="delivery" />
+   </left>
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="root" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="110.0" prefHeight="110.0" spacing="15.0" styleClass="customer-banner" stylesheets="@../css/Customer.css">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;" text="Delivery Management" />
+                        <Label style="-fx-font-size: 14px; -fx-text-fill: white;" text="Track and manage furniture deliveries" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <HBox alignment="CENTER" spacing="10.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                           <children>
+                              <Label fx:id="usernameLabel" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Admin" />
+                              <Label fx:id="roleLabel" style="-fx-text-fill: white;" text="Administrator" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <HBox spacing="14.0">
+               <children>
+                  <VBox spacing="2.0" styleClass="inv-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="TOTAL DELIVERIES" />
+                        <Label fx:id="totalLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card,inv-card-warn" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="SCHEDULED" />
+                        <Label fx:id="scheduledLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card,inv-card-warn" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="IN TRANSIT" />
+                        <Label fx:id="transitLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="DELIVERED" />
+                        <Label fx:id="deliveredLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="inv-card,inv-card-danger" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="inv-card-title" text="CANCELLED" />
+                        <Label fx:id="cancelledLabel" styleClass="inv-card-value" text="0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="furniture-toolbar">
+               <children>
+                  <TextField fx:id="searchField" prefHeight="40.0" prefWidth="280.0" promptText="Search by customer, address, order or ID..." styleClass="furniture-search" />
+                  <ComboBox fx:id="filterStatusComboBox" prefHeight="38.0" prefWidth="160.0" promptText="All Status" styleClass="furniture-combo" />
+                  <Button fx:id="refreshBtn" mnemonicParsing="false" onAction="#clickRefresh" prefHeight="40.0" prefWidth="110.0" styleClass="furniture-btn-dark" text="Refresh" />
+               </children>
+            </HBox>
+
+            <VBox minHeight="0.0" spacing="6.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <TableView fx:id="deliveryTable" styleClass="furniture-table" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                        <TableColumn fx:id="colOrder" prefWidth="100.0" text="Order" />
+                        <TableColumn fx:id="colCustomer" prefWidth="150.0" text="Customer" />
+                        <TableColumn fx:id="colAddress" prefWidth="240.0" text="Address" />
+                        <TableColumn fx:id="colCharge" prefWidth="100.0" text="Charge (LKR)" />
+                        <TableColumn fx:id="colScheduled" prefWidth="110.0" text="Scheduled" />
+                        <TableColumn fx:id="colDelivered" prefWidth="110.0" text="Delivered" />
+                        <TableColumn fx:id="colStatus" prefWidth="120.0" text="Status" />
+                     </columns>
+                  </TableView>
+                  <Label fx:id="tableInfoLabel" styleClass="furniture-showing-label" text="Showing 0 entries" />
+               </children>
+            </VBox>
+
+            <VBox minHeight="170.0" prefHeight="170.0" styleClass="furniture-detail-card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="20.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Label prefWidth="90.0" styleClass="furniture-detail-heading" text="Delivery Details" wrapText="true" />
+                        <GridPane hgap="15.0" vgap="10.0" HBox.hgrow="ALWAYS">
+                           <columnConstraints>
+                              <ColumnConstraints halignment="LEFT" minWidth="80.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                              <ColumnConstraints halignment="LEFT" minWidth="80.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                              <ColumnConstraints halignment="LEFT" minWidth="80.0" />
+                              <ColumnConstraints hgrow="ALWAYS" />
+                           </columnConstraints>
+                           <children>
+                              <Label styleClass="furniture-form-label" text="Delivery ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                              <TextField fx:id="deliveryIdField" editable="false" styleClass="furniture-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Order" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                              <ComboBox fx:id="orderComboBox" maxWidth="Infinity" promptText="Select order" styleClass="furniture-combo" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Status" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                              <ComboBox fx:id="statusComboBox" maxWidth="Infinity" styleClass="furniture-combo" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+
+                              <Label styleClass="furniture-form-label" text="Address" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                              <TextField fx:id="addressField" promptText="Delivery address" styleClass="furniture-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+
+                              <Label styleClass="furniture-form-label" text="Charge (LKR)" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                              <TextField fx:id="chargeField" styleClass="furniture-field" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+
+                              <Label styleClass="furniture-form-label" text="Scheduled" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                              <DatePicker fx:id="scheduledPicker" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                           </children>
+                        </GridPane>
+                        <VBox alignment="CENTER" spacing="6.0">
+                           <children>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#clickSave" prefWidth="100.0" styleClass="furniture-save-btn" text="Save" />
+                                    <Button fx:id="updateBtn" mnemonicParsing="false" onAction="#clickUpdate" prefWidth="100.0" styleClass="furniture-update-btn" text="Update" />
+                                 </children>
+                              </HBox>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button fx:id="deliveredBtn" mnemonicParsing="false" onAction="#clickMarkDelivered" prefWidth="100.0" styleClass="furniture-save-btn" text="Delivered" />
+                                    <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#clickDelete" prefWidth="100.0" styleClass="furniture-clear-btn" text="Delete" />
+                                 </children>
+                              </HBox>
+                              <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#clickClear" prefWidth="208.0" styleClass="furniture-btn-dark" text="Clear" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

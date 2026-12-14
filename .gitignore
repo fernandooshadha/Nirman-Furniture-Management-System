@@ -1,0 +1,8 @@
+@"
+target/
+.idea/
+*.iml
+.vscode/
+*.class
+nbproject/private/
+"@ | Out-File -Encoding ascii .gitignore

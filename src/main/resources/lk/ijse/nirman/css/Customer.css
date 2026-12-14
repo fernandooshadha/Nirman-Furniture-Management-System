@@ -1,0 +1,114 @@
+.customer-header,
+.add-customer-header {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 12;
+}
+
+.customer-label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.menu-button {
+    -fx-background-color: #E8DBCA;
+    -fx-text-fill: #4B2D1B;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: #D6BFA5;
+}
+
+
+.customer-form-button {
+    -fx-background-color: #704321;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.customer-form-button:hover {
+    -fx-background-color: #4B2D1B;
+}
+
+.customer-clear-button {
+    -fx-background-color: #E8DBCA;
+    -fx-text-fill: #4B2D1B;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.customer-clear-button:hover {
+    -fx-background-color: #D6BFA5;
+}
+
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #F9F5F0;
+}
+
+.label {
+    -fx-text-fill: #30251E;
+}
+
+.text-field,
+.text-area {
+    -fx-background-color: white;
+    -fx-border-color: #D8C9B9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-font-size: 13px;
+    -fx-padding: 8;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E8DBCA;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E8DBCA;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #4B2D1B;
+}
+
+.table-row-cell {
+    -fx-cell-size: 32px;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E8DBCA;
+}
+
+.menu-button-active {
+    -fx-background-color: #F1D2AC;
+    -fx-text-fill: #4B2D1B;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.customer-banner {
+    -fx-background-color: #704321;
+    -fx-background-image: url("../images/dashboard-banner.png");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+    -fx-background-radius: 15;
+}

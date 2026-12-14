@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.media.MediaView?>
+
+<StackPane fx:id="root" minHeight="600.0" minWidth="900.0" prefHeight="768.0" prefWidth="1366.0" styleClass="intro-root" stylesheets="@../css/Intro.css" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.IntroController">
+
+    <children>
+
+        <!-- Background video (looping, muted) -->
+        <MediaView fx:id="mediaView" preserveRatio="true" />
+
+        <!-- Dark gradient so the text stays readable over the video -->
+        <Region styleClass="intro-overlay" />
+
+        <!-- Hero content -->
+        <VBox fx:id="content" alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="820.0" spacing="14.0" StackPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets left="110.0" right="40.0" />
+            </padding>
+
+            <children>
+                <ImageView fx:id="logoImage" fitHeight="95.0" fitWidth="170.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../images/logo-without-bg.png" />
+                    </image>
+                </ImageView>
+
+                <Region fx:id="accentLine" maxHeight="4.0" maxWidth="70.0" minHeight="4.0" minWidth="70.0" prefHeight="4.0" prefWidth="70.0" styleClass="accent-line" />
+
+                <Label fx:id="eyebrowLabel" styleClass="intro-eyebrow" text="NIRMAN FURNITURE" />
+
+                <Label fx:id="heroTitle" styleClass="intro-title" text="Crafted for Comfort,&#10;Built to Last" wrapText="true" />
+
+                <Label fx:id="sloganLabel" styleClass="intro-slogan" text="Timeless furniture. Effortless management." wrapText="true" />
+
+                <Button fx:id="continueBtn" defaultButton="true" mnemonicParsing="false" onAction="#handleContinue" styleClass="continue-btn" text="Continue  →">
+                    <VBox.margin>
+                        <Insets top="18.0" />
+                    </VBox.margin>
+                </Button>
+            </children>
+        </VBox>
+
+        <Label fx:id="footerLabel" styleClass="intro-footer" text="Furniture Management System" StackPane.alignment="BOTTOM_LEFT">
+            <StackPane.margin>
+                <Insets bottom="28.0" left="110.0" />
+            </StackPane.margin>
+        </Label>
+
+    </children>
+</StackPane>

@@ -1,0 +1,276 @@
+username =  nirman_fernando
+password = OwnerPass123
+
+
+
+mysql> DESC categories;
++-------------+--------------+------+-----+---------+----------------+
+| Field       | Type         | Null | Key | Default | Extra          |
++-------------+--------------+------+-----+---------+----------------+
+| category_id | int          | NO   | PRI | NULL    | auto_increment |
+| name        | varchar(80)  | NO   | UNI | NULL    |                |
+| description | varchar(255) | YES  |     | NULL    |                |
+| is_deleted  | tinyint(1)   | NO   |     | 0       |                |
++-------------+--------------+------+-----+---------+----------------+
+4 rows in set (0.00 sec)
+
+mysql> DESC customers;
++-------------+--------------+------+-----+-------------------+-------------------+
+| Field       | Type         | Null | Key | Default           | Extra             |
++-------------+--------------+------+-----+-------------------+-------------------+
+| customer_id | int          | NO   | PRI | NULL              | auto_increment    |
+| name        | varchar(120) | NO   |     | NULL              |                   |
+| phone       | varchar(30)  | YES  |     | NULL              |                   |
+| email       | varchar(120) | YES  |     | NULL              |                   |
+| address     | text         | YES  |     | NULL              |                   |
+| is_deleted  | tinyint(1)   | NO   |     | 0                 |                   |
+| created_at  | timestamp    | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++-------------+--------------+------+-----+-------------------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql> DESC deleted_records;
++---------------+-------------+------+-----+-------------------+-------------------+
+| Field         | Type        | Null | Key | Default           | Extra             |
++---------------+-------------+------+-----+-------------------+-------------------+
+| record_id     | bigint      | NO   | PRI | NULL              | auto_increment    |
+| entity_type   | varchar(80) | NO   | MUL | NULL              |                   |
+| entity_id     | bigint      | NO   |     | NULL              |                   |
+| data_snapshot | json        | NO   |     | NULL              |                   |
+| deleted_by    | int         | NO   | MUL | NULL              |                   |
+| deleted_on    | datetime    | NO   | MUL | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| restored_on   | datetime    | YES  |     | NULL              |                   |
++---------------+-------------+------+-----+-------------------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql> DESC deliveries;
++----------------+------------------------------------------------------------------+------+-----+---------+----------------+
+| Field          | Type                                                             | Null | Key | Default | Extra          |
++----------------+------------------------------------------------------------------+------+-----+---------+----------------+
+| delivery_id    | int                                                              | NO   | PRI | NULL    | auto_increment |
+| order_id       | int                                                              | NO   | UNI | NULL    |                |
+| address        | text                                                             | NO   |     | NULL    |                |
+| charge         | decimal(12,2)                                                    | NO   |     | 0.00    |                |
+| scheduled_date | datetime                                                         | YES  |     | NULL    |                |
+| delivered_date | datetime                                                         | YES  |     | NULL    |                |
+| status         | enum('PENDING','SCHEDULED','IN_TRANSIT','DELIVERED','CANCELLED') | NO   |     | PENDING |                |
+| notes          | text                                                             | YES  |     | NULL    |                |
++----------------+------------------------------------------------------------------+------+-----+---------+----------------+
+8 rows in set (0.00 sec)
+
+mysql> DESC expense_types;
++-----------+-------------+------+-----+---------+----------------+
+| Field     | Type        | Null | Key | Default | Extra          |
++-----------+-------------+------+-----+---------+----------------+
+| type_id   | int         | NO   | PRI | NULL    | auto_increment |
+| type_name | varchar(80) | NO   | UNI | NULL    |                |
++-----------+-------------+------+-----+---------+----------------+
+2 rows in set (0.01 sec)
+
+mysql> DESC expenses;
++--------------+---------------+------+-----+-------------------+-------------------+
+| Field        | Type          | Null | Key | Default           | Extra             |
++--------------+---------------+------+-----+-------------------+-------------------+
+| expense_id   | int           | NO   | PRI | NULL              | auto_increment    |
+| type_id      | int           | NO   | MUL | NULL              |                   |
+| order_id     | int           | YES  | MUL | NULL              |                   |
+| purchase_id  | int           | YES  | MUL | NULL              |                   |
+| amount       | decimal(12,2) | NO   |     | NULL              |                   |
+| expense_date | datetime      | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| description  | text          | YES  |     | NULL              |                   |
+| recorded_by  | int           | YES  | MUL | NULL              |                   |
++--------------+---------------+------+-----+-------------------+-------------------+
+8 rows in set (0.00 sec)
+
+mysql> DESC furniture;
++---------------+---------------+------+-----+-------------------+-------------------+
+| Field         | Type          | Null | Key | Default           | Extra             |
++---------------+---------------+------+-----+-------------------+-------------------+
+| furniture_id  | int           | NO   | PRI | NULL              | auto_increment    |
+| code          | varchar(30)   | NO   | UNI | NULL              |                   |
+| name          | varchar(120)  | NO   |     | NULL              |                   |
+| category_id   | int           | NO   | MUL | NULL              |                   |
+| brand         | varchar(100)  | YES  |     | NULL              |                   |
+| description   | text          | YES  |     | NULL              |                   |
+| cost_price    | decimal(12,2) | NO   |     | NULL              |                   |
+| selling_price | decimal(12,2) | NO   |     | NULL              |                   |
+| qty_on_hand   | int           | NO   |     | 0                 |                   |
+| reorder_level | int           | NO   |     | 5                 |                   |
+| image_path    | varchar(255)  | YES  |     | NULL              |                   |
+| status        | varchar(20)   | NO   |     | Available         |                   |
+| is_deleted    | tinyint(1)    | NO   |     | 0                 |                   |
+| created_at    | timestamp     | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++---------------+---------------+------+-----+-------------------+-------------------+
+14 rows in set (0.00 sec)
+
+mysql> DESC inventory;
++------------------+-----------+------+-----+-------------------+-----------------------------------------------+
+| Field            | Type      | Null | Key | Default           | Extra                                         |
++------------------+-----------+------+-----+-------------------+-----------------------------------------------+
+| furniture_id     | int       | NO   | PRI | NULL              |                                               |
+| quantity_on_hand | int       | NO   |     | 0                 |                                               |
+| last_updated     | timestamp | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++------------------+-----------+------+-----+-------------------+-----------------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> DESC order_items;
++---------------+---------------+------+-----+---------+----------------+
+| Field         | Type          | Null | Key | Default | Extra          |
++---------------+---------------+------+-----+---------+----------------+
+| order_item_id | int           | NO   | PRI | NULL    | auto_increment |
+| order_id      | int           | NO   | MUL | NULL    |                |
+| furniture_id  | int           | NO   | MUL | NULL    |                |
+| quantity      | int           | NO   |     | NULL    |                |
+| unit_price    | decimal(12,2) | NO   |     | NULL    |                |
+| unit_cost     | decimal(12,2) | NO   |     | NULL    |                |
++---------------+---------------+------+-----+---------+----------------+
+6 rows in set (0.00 sec)
+
+mysql> DESC orders;
++--------------+---------------------------------------------------+------+-----+-------------------+-------------------+
+| Field        | Type                                              | Null | Key | Default           | Extra             |
++--------------+---------------------------------------------------+------+-----+-------------------+-------------------+
+| order_id     | int                                               | NO   | PRI | NULL              | auto_increment    |
+| customer_id  | int                                               | NO   | MUL | NULL              |                   |
+| user_id      | int                                               | NO   | MUL | NULL              |                   |
+| order_date   | datetime                                          | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| discount     | decimal(12,2)                                     | NO   |     | 0.00              |                   |
+| total_amount | decimal(12,2)                                     | NO   |     | 0.00              |                   |
+| status       | enum('DRAFT','CONFIRMED','CANCELLED','COMPLETED') | NO   |     | DRAFT             |                   |
+| notes        | text                                              | YES  |     | NULL              |                   |
++--------------+---------------------------------------------------+------+-----+-------------------+-------------------+
+8 rows in set (0.00 sec)
+
+mysql> DESC payment_methods;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| method_id   | int         | NO   | PRI | NULL    | auto_increment |
+| method_name | varchar(50) | NO   | UNI | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> DESC payments;
++--------------+---------------+------+-----+-------------------+-------------------+
+| Field        | Type          | Null | Key | Default           | Extra             |
++--------------+---------------+------+-----+-------------------+-------------------+
+| payment_id   | int           | NO   | PRI | NULL              | auto_increment    |
+| order_id     | int           | NO   | MUL | NULL              |                   |
+| method_id    | int           | NO   | MUL | NULL              |                   |
+| amount       | decimal(12,2) | NO   |     | NULL              |                   |
+| paid_date    | datetime      | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| reference_no | varchar(100)  | YES  |     | NULL              |                   |
+| received_by  | int           | YES  | MUL | NULL              |                   |
++--------------+---------------+------+-----+-------------------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql> DESC purchase_items;
++------------------+---------------+------+-----+---------+----------------+
+| Field            | Type          | Null | Key | Default | Extra          |
++------------------+---------------+------+-----+---------+----------------+
+| purchase_item_id | int           | NO   | PRI | NULL    | auto_increment |
+| purchase_id      | int           | NO   | MUL | NULL    |                |
+| furniture_id     | int           | NO   | MUL | NULL    |                |
+| quantity         | int           | NO   |     | NULL    |                |
+| unit_cost        | decimal(12,2) | NO   |     | NULL    |                |
++------------------+---------------+------+-----+---------+----------------+
+5 rows in set (0.00 sec)
+
+mysql> DESC purchases;
++---------------+---------------+------+-----+-------------------+-------------------+
+| Field         | Type          | Null | Key | Default           | Extra             |
++---------------+---------------+------+-----+-------------------+-------------------+
+| purchase_id   | int           | NO   | PRI | NULL              | auto_increment    |
+| supplier_id   | int           | NO   | MUL | NULL              |                   |
+| user_id       | int           | NO   | MUL | NULL              |                   |
+| purchase_date | datetime      | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| total_amount  | decimal(12,2) | NO   |     | 0.00              |                   |
+| notes         | text          | YES  |     | NULL              |                   |
++---------------+---------------+------+-----+-------------------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> DESC roles;
++-----------+-------------+------+-----+---------+----------------+
+| Field     | Type        | Null | Key | Default | Extra          |
++-----------+-------------+------+-----+---------+----------------+
+| role_id   | int         | NO   | PRI | NULL    | auto_increment |
+| role_name | varchar(50) | NO   | UNI | NULL    |                |
++-----------+-------------+------+-----+---------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> DESC stock_movements;
++-----------------+-------------------------------------------------------------------+------+-----+-------------------+-------------------+
+| Field           | Type                                                              | Null | Key | Default           | Extra             |
++-----------------+-------------------------------------------------------------------+------+-----+-------------------+-------------------+
+| movement_id     | bigint                                                            | NO   | PRI | NULL              | auto_increment    |
+| furniture_id    | int                                                               | NO   | MUL | NULL              |                   |
+| movement_type   | enum('PURCHASE','SALE','SALE_CANCELLATION','ADJUSTMENT','RETURN') | NO   |     | NULL              |                   |
+| quantity_change | int                                                               | NO   |     | NULL              |                   |
+| reference_type  | varchar(30)                                                       | YES  | MUL | NULL              |                   |
+| reference_id    | int                                                               | YES  |     | NULL              |                   |
+| movement_date   | datetime                                                          | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
+| user_id         | int                                                               | NO   | MUL | NULL              |                   |
+| reason          | varchar(255)                                                      | YES  |     | NULL              |                   |
+| quantity_after  | int                                                               | NO   |     | 0                 |                   |
++-----------------+-------------------------------------------------------------------+------+-----+-------------------+-------------------+
+10 rows in set (0.00 sec)
+
+mysql> DESC suppliers;
++----------------+--------------+------+-----+-------------------+-------------------+
+| Field          | Type         | Null | Key | Default           | Extra             |
++----------------+--------------+------+-----+-------------------+-------------------+
+| supplier_id    | int          | NO   | PRI | NULL              | auto_increment    |
+| name           | varchar(120) | NO   |     | NULL              |                   |
+| contact_person | varchar(100) | YES  |     | NULL              |                   |
+| phone          | varchar(30)  | YES  |     | NULL              |                   |
+| email          | varchar(120) | YES  |     | NULL              |                   |
+| address        | text         | YES  |     | NULL              |                   |
+| is_deleted     | tinyint(1)   | NO   |     | 0                 |                   |
+| created_at     | timestamp    | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++----------------+--------------+------+-----+-------------------+-------------------+
+8 rows in set (0.00 sec)
+
+mysql> DESC user_profiles;
++-----------------+--------------+------+-----+-------------------+-----------------------------------------------+
+| Field           | Type         | Null | Key | Default           | Extra                                         |
++-----------------+--------------+------+-----+-------------------+-----------------------------------------------+
+| profile_id      | int          | NO   | PRI | NULL              | auto_increment                                |
+| user_id         | int          | NO   | UNI | NULL              |                                               |
+| email           | varchar(120) | YES  |     | NULL              |                                               |
+| phone           | varchar(30)  | YES  |     | NULL              |                                               |
+| address         | text         | YES  |     | NULL              |                                               |
+| profile_picture | varchar(255) | YES  |     | NULL              |                                               |
+| created_at      | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED                             |
+| updated_at      | timestamp    | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-----------------+--------------+------+-----+-------------------+-----------------------------------------------+
+8 rows in set (0.00 sec)
+
+mysql> DESC user_settings;
++-----------------------+-------------+------+-----+-------------------+-----------------------------------------------+
+| Field                 | Type        | Null | Key | Default           | Extra                                         |
++-----------------------+-------------+------+-----+-------------------+-----------------------------------------------+
+| setting_id            | int         | NO   | PRI | NULL              | auto_increment                                |
+| user_id               | int         | NO   | UNI | NULL              |                                               |
+| theme                 | varchar(20) | YES  |     | Light             |                                               |
+| language              | varchar(30) | YES  |     | English           |                                               |
+| notifications_enabled | tinyint(1)  | YES  |     | 1                 |                                               |
+| email_notifications   | tinyint(1)  | YES  |     | 0                 |                                               |
+| created_at            | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED                             |
+| updated_at            | timestamp   | YES  |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED on update CURRENT_TIMESTAMP |
++-----------------------+-------------+------+-----+-------------------+-----------------------------------------------+
+8 rows in set (0.00 sec)
+
+mysql> DESC users;
++---------------+---------------------------+------+-----+-------------------+-------------------+
+| Field         | Type                      | Null | Key | Default           | Extra             |
++---------------+---------------------------+------+-----+-------------------+-------------------+
+| user_id       | int                       | NO   | PRI | NULL              | auto_increment    |
+| username      | varchar(50)               | NO   | UNI | NULL              |                   |
+| password_hash | varchar(100)              | NO   |     | NULL              |                   |
+| full_name     | varchar(100)              | NO   |     | NULL              |                   |
+| role_id       | int                       | NO   | MUL | NULL              |                   |
+| status        | enum('ACTIVE','DISABLED') | NO   |     | ACTIVE            |                   |
+| created_at    | timestamp                 | NO   |     | CURRENT_TIMESTAMP | DEFAULT_GENERATED |
++---------------+---------------------------+------+-----+-------------------+-------------------+
+7 rows in set (0.00 sec)
+
+mysql>

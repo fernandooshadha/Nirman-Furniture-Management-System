@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPane" prefHeight="690.0" prefWidth="1370.0" styleClass="order-root" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.PurchaseController">
+   <stylesheets>
+      <URL value="@../css/Customer.css" />
+      <URL value="@../css/dashboard.css" />
+      <URL value="@../css/Category.css" />
+      <URL value="@../css/Purchase.css" />
+      <URL value="@../css/PageBase.css" />
+   </stylesheets>
+   <left>
+      <fx:include source="Sidebar.fxml" userData="purchase" />
+   </left>
+   <center>
+      <VBox fx:id="mainContent" spacing="12.0" styleClass="root" BorderPane.alignment="CENTER">
+         <padding>
+            <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+         <children>
+            <HBox fx:id="headerBox" alignment="CENTER_LEFT" minHeight="145.0" prefHeight="145.0" spacing="15.0" styleClass="customer-banner" stylesheets="@../css/Customer.css">
+               <padding>
+                  <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+               </padding>
+               <children>
+                  <VBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label fx:id="welcomeLabel" style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: white;" text="Add Purchase" />
+                        <Label fx:id="descriptionLabel" style="-fx-font-size: 14px; -fx-text-fill: white;" text="Record new furniture purchase from supplier" />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <HBox fx:id="userProfileBox" alignment="CENTER" spacing="10.0">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" spacing="4.0">
+                           <children>
+                              <Label fx:id="usernameLabel" style="-fx-text-fill: white; -fx-font-weight: bold;" text="Admin" />
+                              <Label fx:id="roleLabel" style="-fx-text-fill: white;" text="Administrator" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Button fx:id="topLogoutBtn" mnemonicParsing="false" onAction="#clickDashbrdLogOutBtn" prefHeight="43.0" prefWidth="115.0" styleClass="logout-Btn" text="Logout" />
+               </children>
+            </HBox>
+
+            <!-- Category list card -->
+            <VBox fx:id="categoryTableSection" prefHeight="265.0" prefWidth="1115.0" spacing="8.0" style="-fx-background-radius: 8; -fx-border-radius: 8;" styleClass="purchase-section" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+               </padding>
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0" />
+                  <HBox prefHeight="187.0" prefWidth="995.0" spacing="15.0">
+                     <children>
+                        <VBox prefHeight="193.0" prefWidth="303.0" spacing="10.0" style="-fx-border-radius: 10;" styleClass="purchase-box">
+                           <children>
+                              <Label style="-fx-background-color: #4B2D1B; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-font-size: 16px; -fx-padding: 8 20 8 20;" text="Purchase Details" />
+                              <HBox prefHeight="18.0" prefWidth="343.0" />
+                              <HBox prefHeight="24.0" prefWidth="343.0" spacing="10.0">
+                                 <children>
+                                    <Label prefHeight="18.0" prefWidth="96.0" style="-fx-font-weight: bold;" text="Purchase Id : " />
+                                    <TextField fx:id="purchaseIDField" prefHeight="36.0" prefWidth="181.0" promptText="PUR-20261107-001" style="-fx-padding: 8 12 8 12; -fx-font-size: 14; -fx-background-radius: 8px; -fx-border-radius: 8px;" styleClass="purchase-readonly-field, purchase-id-field" />
+                                 </children>
+                              </HBox>
+                              <HBox layoutX="10.0" layoutY="28.0" prefHeight="24.0" prefWidth="343.0" spacing="18.0">
+                                 <children>
+                                    <Label prefHeight="18.0" prefWidth="88.0" style="-fx-font-weight: bold;" text="Supplier : " />
+                                        <ComboBox fx:id="supplierField" prefHeight="35.0" prefWidth="190.0" promptText="Select supplier" />                                 </children>
+                              </HBox>
+                              <HBox layoutX="10.0" layoutY="52.0" prefHeight="24.0" prefWidth="343.0" spacing="5.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Purchase Date : " />
+                                    <Region prefHeight="35.0" prefWidth="3.0" />
+                                    <TextField fx:id="purchaseDateField" prefHeight="35.0" prefWidth="182.0" promptText="2026-11-07" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </VBox>
+                        <VBox layoutX="10.0" layoutY="10.0" prefHeight="193.0" prefWidth="299.0" spacing="10.0" style="-fx-border-radius: 10;" styleClass="purchase-box">
+                           <children>
+                              <Label style="-fx-background-color: #4B2D1B; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-font-size: 16px; -fx-padding: 8 20 8 20;" text="Item" />
+                              <HBox prefHeight="18.0" prefWidth="343.0" />
+                              <HBox prefHeight="24.0" prefWidth="343.0" spacing="35.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Furniture : " />
+                                    <ComboBox fx:id="furnitureField" prefHeight="35.0" prefWidth="190.0" promptText="Select furniture" />
+                                 </children>
+                              </HBox>
+                              <HBox layoutX="10.0" layoutY="28.0" prefHeight="24.0" prefWidth="343.0" spacing="37.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Quantity : " />
+                                    <TextField fx:id="quantityField" prefHeight="35.0" prefWidth="188.0" promptText="1" />
+                                 </children>
+                              </HBox>
+                              <HBox layoutX="10.0" layoutY="52.0" prefHeight="24.0" prefWidth="343.0" spacing="33.0">
+                                 <children>
+                                    <Label style="-fx-font-weight: bold;" text="Unit Cost : " />
+                                    <TextField fx:id="unitCostField" prefHeight="35.0" prefWidth="188.0" promptText="0.00" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="187.0" prefWidth="142.0">
+                           <children>
+                              <Button fx:id="addItemBtn" mnemonicParsing="false" onAction="#handleAddItemPurchase" prefHeight="43.0" prefWidth="119.0" style="-fx-background-color: #e74c3c; -fx-background-radius: 5; -fx-font-weight: bold;" styleClass="purchase-add-button" text="+Add Item">
+                                 <VBox.margin>
+                                    <Insets />
+                                 </VBox.margin>
+                                 <opaqueInsets>
+                                    <Insets />
+                                 </opaqueInsets>
+                                 <padding>
+                                    <Insets bottom="10.0" left="60.0" right="10.0" top="10.0" />
+                                 </padding>
+                              </Button>
+                           </children>
+                           <padding>
+                              <Insets top="75.0" />
+                           </padding>
+                        </VBox>
+                        <VBox prefHeight="193.0" prefWidth="302.0" styleClass="purchase-total-card">
+                           <children>
+                              <Label prefHeight="54.0" prefWidth="151.0" style="-fx-font-weight: bold; -fx-font-size: 14px;" styleClass="purchase-total-label" text="Total Amount" textAlignment="CENTER">
+                                 <padding>
+                                    <Insets bottom="50.0" top="5.0" />
+                                 </padding>
+                              </Label>
+                              <Label fx:id="totalLabel" style="-fx-font-size: 30;" styleClass="purchase-total-amount" text="Rs. 0.00">
+                                 <VBox.margin>
+                                    <Insets bottom="5.0" />
+                                 </VBox.margin>
+                              </Label>
+                           </children>
+                           <padding>
+                              <Insets left="5.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <TableView fx:id="purchaseTable" prefHeight="178.0" prefWidth="1089.0" styleClass="purchase-table">
+                    <columns>
+                      <TableColumn fx:id="colNoPurchase" prefWidth="128.33334350585938" text="No" />
+                      <TableColumn fx:id="colFurniturePurchase" prefWidth="279.6666564941406" text="Furniture" />
+                        <TableColumn fx:id="colQuantityPurchase" prefWidth="188.66665649414062" text="Quantity" />
+                        <TableColumn fx:id="colUnitCostPurchase" prefWidth="158.33334350585938" text="Unit Cost(LKR)" />
+                        <TableColumn fx:id="colTotalPurchase" prefWidth="141.66668701171875" text="Total(LKR)" />
+                        <TableColumn fx:id="colActionPurchase" prefWidth="192.66668701171875" text="Action" />
+                    </columns>
+                  </TableView>
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="60.0">
+                     <children>
+                        <VBox prefHeight="96.0" prefWidth="463.0">
+                           <children>
+                              <Label style="-fx-font-size: 30; -fx-font-weight: bold;" text="Notes" />
+                                <TextField fx:id="notesField" prefHeight="65.0" prefWidth="364.0" promptText="Enter any note here" styleClass="purchase-notes" />                           </children>
+                        </VBox>
+                        <Region prefHeight="96.0" prefWidth="26.0" />
+                        <Button fx:id="saveBtn" mnemonicParsing="false" onAction="#handleSavePurchase" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #e74c3c; -fx-font-weight: bold; -fx-background-radius: 10;" styleClass="purchase-save-button" text="Save">
+                           <padding>
+                              <Insets top="20.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button fx:id="clearBtn" mnemonicParsing="false" onAction="#handleClearPurchase" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #e74c3c; -fx-font-weight: bold; -fx-background-radius: 10;" styleClass="purchase-clear-button" text="Clear">
+                           <padding>
+                              <Insets top="20.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button fx:id="printBtn" mnemonicParsing="false" onAction="#handlePrintPurchase" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #e74c3c; -fx-font-weight: bold; -fx-background-radius: 10;" styleClass="purchase-print-button" text="Print">
+                           <padding>
+                              <Insets top="20.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                        <Button fx:id="deleteBtn" mnemonicParsing="false" onAction="#handleDeletePurchase" prefHeight="40.0" prefWidth="200.0" style="-fx-background-color: #e74c3c; -fx-font-weight: bold; -fx-background-radius: 10;" styleClass="purchase-delete-button" text="Delete">
+                           <padding>
+                              <Insets top="20.0" />
+                           </padding>
+                           <HBox.margin>
+                              <Insets top="20.0" />
+                           </HBox.margin>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>

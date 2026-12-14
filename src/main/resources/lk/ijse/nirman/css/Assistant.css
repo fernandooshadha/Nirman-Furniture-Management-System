@@ -1,0 +1,139 @@
+/* Look of the floating assistant (kept separate: it lives in its own window). */
+
+.assistant-wrap {
+    -fx-background-color: transparent;
+}
+
+.assistant-card {
+    -fx-background-color: #FFFDF9;
+    -fx-background-radius: 16;
+    -fx-border-color: #E0D0BC;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+}
+
+.assistant-header {
+    -fx-background-color: #5A3A24;
+    -fx-background-radius: 16 16 0 0;
+    -fx-padding: 12 12 12 14;
+    -fx-cursor: move;
+}
+
+.assistant-collapsed .assistant-header {
+    -fx-background-radius: 16;
+}
+
+.assistant-avatar-text {
+    -fx-text-fill: #5A3A24;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.assistant-name {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.assistant-sub {
+    -fx-text-fill: #E5D3BE;
+    -fx-font-size: 11px;
+}
+
+.assistant-icon-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 2 8 2 8;
+    -fx-cursor: hand;
+}
+
+.assistant-icon-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.20);
+    -fx-background-radius: 6;
+}
+
+.assistant-body {
+    -fx-padding: 14 16 4 16;
+}
+
+.assistant-step-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3B2616;
+}
+
+.assistant-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: #4A3B30;
+}
+
+.assistant-progress {
+    -fx-font-size: 11px;
+    -fx-text-fill: #98704F;
+}
+
+.assistant-ask-field {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #E0D0BC;
+    -fx-border-radius: 8;
+    -fx-font-size: 12px;
+    -fx-text-fill: #3B2616;
+    -fx-prompt-text-fill: #A89580;
+}
+
+.assistant-ask-field:focused {
+    -fx-border-color: #98704F;
+}
+
+.assistant-answer {
+    -fx-background-color: #F5E8D8;
+    -fx-background-radius: 10;
+    -fx-padding: 10 12 8 12;
+}
+
+.assistant-footer {
+    -fx-padding: 10 16 14 16;
+}
+
+.assistant-btn-primary {
+    -fx-background-color: #5A3A24;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 7 20 7 20;
+    -fx-cursor: hand;
+}
+
+.assistant-btn-primary:hover {
+    -fx-background-color: #46301D;
+}
+
+.assistant-btn-secondary {
+    -fx-background-color: #F5E8D8;
+    -fx-text-fill: #5A3A24;
+    -fx-background-radius: 8;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.assistant-btn-secondary:hover {
+    -fx-background-color: #EBD7BF;
+}
+
+.assistant-btn-secondary:disabled {
+    -fx-opacity: 0.45;
+}
+
+.assistant-link {
+    -fx-background-color: transparent;
+    -fx-text-fill: #98704F;
+    -fx-underline: true;
+    -fx-padding: 4 2 4 2;
+    -fx-cursor: hand;
+}
+
+.assistant-link:hover {
+    -fx-text-fill: #5A3A24;
+}

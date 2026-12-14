@@ -1,0 +1,201 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Bill" language="java" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="30" bottomMargin="30" uuid="8cccb08a-cc04-49e0-9672-947e3f9616c4">
+	<parameter name="headerImage" class="java.io.InputStream"/>
+	<parameter name="shopName" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Nirman Furniture"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="shopAddress" class="java.lang.String">
+		<defaultValueExpression><![CDATA["No. 54, Willorawatta, Moratuwa"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="shopContact" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Tel: 078 834 1396   |   nirman@gmail.com"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="orderNo" class="java.lang.String">
+		<defaultValueExpression><![CDATA["ORD-00001"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="orderDate" class="java.lang.String">
+		<defaultValueExpression><![CDATA["2026-11-25  10:30"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="customerName" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Sample Customer"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="customerPhone" class="java.lang.String">
+		<defaultValueExpression><![CDATA["077 123 4567"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="customerAddress" class="java.lang.String">
+		<defaultValueExpression><![CDATA["12 Sample Road, Negombo"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="cashier" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Cashier One"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="subtotal" class="java.lang.String">
+		<defaultValueExpression><![CDATA["200,000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="discount" class="java.lang.String">
+		<defaultValueExpression><![CDATA["10,000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="total" class="java.lang.String">
+		<defaultValueExpression><![CDATA["190,000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="paid" class="java.lang.String">
+		<defaultValueExpression><![CDATA["100,000.00"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="balance" class="java.lang.String">
+		<defaultValueExpression><![CDATA["90,000.00"]]></defaultValueExpression>
+	</parameter>
+	<field name="itemNo" class="java.lang.Integer"/>
+	<field name="code" class="java.lang.String"/>
+	<field name="itemName" class="java.lang.String"/>
+	<field name="quantity" class="java.lang.Integer"/>
+	<field name="unitPrice" class="java.lang.Double"/>
+	<field name="lineTotal" class="java.lang.Double"/>
+	<title height="232">
+		<element kind="staticText" uuid="e50cdaab-f748-4aa9-9ad7-0847a8378439" x="0" y="120" width="535" height="26" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="13.0" bold="true" vTextAlign="Middle">
+			<box leftPadding="18"/>
+			<text><![CDATA[BILL]]></text>
+		</element>
+		<element kind="textField" uuid="0ffd15f8-16c1-4877-8398-cb735e5aa36f" x="200" y="120" width="319" height="26" forecolor="#F5E8D8" fontSize="9.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$P{shopContact}]]></expression>
+		</element>
+		<element kind="staticText" uuid="4b4a2514-6588-4a8d-b7f1-a4cf6f54c49f" x="0" y="162" width="80" height="16" forecolor="#98704F" fontSize="9.0" bold="true">
+			<text><![CDATA[BILL TO]]></text>
+		</element>
+		<element kind="textField" uuid="1d4078be-0af8-4dfe-b5a8-883d037f5557" x="0" y="178" width="290" height="16" fontSize="11.0" bold="true" blankWhenNull="true">
+			<expression><![CDATA[$P{customerName}]]></expression>
+		</element>
+		<element kind="textField" uuid="55fcb266-4117-4b8c-aefe-0575a5a40b05" x="0" y="194" width="290" height="14" fontSize="9.0" blankWhenNull="true">
+			<expression><![CDATA[$P{customerPhone}]]></expression>
+		</element>
+		<element kind="textField" uuid="4f150b4d-cb4e-428f-8534-206b3d4c32d8" x="0" y="208" width="290" height="14" fontSize="9.0" textAdjust="StretchHeight" blankWhenNull="true">
+			<expression><![CDATA[$P{customerAddress}]]></expression>
+		</element>
+		<element kind="staticText" uuid="ad28c539-a32e-49c9-8c1b-c599b047051f" x="330" y="162" width="70" height="16" forecolor="#98704F" fontSize="9.0" bold="true">
+			<text><![CDATA[Order No]]></text>
+		</element>
+		<element kind="textField" uuid="66854f39-16b7-4d34-9dce-cbee08164c2b" x="400" y="162" width="135" height="16" fontSize="10.0" bold="true" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{orderNo}]]></expression>
+		</element>
+		<element kind="staticText" uuid="bf7287ad-8ad7-46c9-bdcd-39465d85a1f7" x="330" y="180" width="70" height="16" forecolor="#98704F" fontSize="9.0" bold="true">
+			<text><![CDATA[Date]]></text>
+		</element>
+		<element kind="textField" uuid="15e77bd6-3484-45c2-89a0-70569de3c159" x="400" y="180" width="135" height="16" fontSize="10.0" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{orderDate}]]></expression>
+		</element>
+		<element kind="staticText" uuid="e507e0f9-f617-4c09-b2e9-eeb390b7e4c9" x="330" y="198" width="70" height="16" forecolor="#98704F" fontSize="9.0" bold="true">
+			<text><![CDATA[Cashier]]></text>
+		</element>
+		<element kind="textField" uuid="cde925ac-d68b-420d-943c-1557529313c0" x="400" y="198" width="135" height="16" fontSize="10.0" blankWhenNull="true" hTextAlign="Right">
+			<expression><![CDATA[$P{cashier}]]></expression>
+		</element>
+		<element kind="image" uuid="9e951f5c-d39e-4d77-912e-cad4d388b0f0" x="0" y="-20" width="535" height="130" scaleImage="FillFrame">
+			<expression><![CDATA[$P{headerImage}]]></expression>
+		</element>
+	</title>
+	<columnHeader height="24">
+		<element kind="staticText" uuid="8f9624d0-b437-46ba-aa1e-00755a89c179" x="0" y="0" width="35" height="24" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="10.0" bold="true" vTextAlign="Middle">
+			<box leftPadding="4"/>
+			<text><![CDATA[No]]></text>
+		</element>
+		<element kind="staticText" uuid="24182357-3458-4cef-8824-8dc2da953efa" x="35" y="0" width="80" height="24" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="10.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Code]]></text>
+		</element>
+		<element kind="staticText" uuid="0cc581a6-975b-400e-8701-6708283a8531" x="115" y="0" width="210" height="24" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="10.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Item]]></text>
+		</element>
+		<element kind="staticText" uuid="79ae9b54-3b73-4f1d-bbf7-3da1f9b4aba7" x="325" y="0" width="50" height="24" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Qty]]></text>
+		</element>
+		<element kind="staticText" uuid="d111cd6b-0253-4164-ae5b-f28cbf6077d5" x="375" y="0" width="80" height="24" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Unit Price]]></text>
+		</element>
+		<element kind="staticText" uuid="957337c6-edff-4ab5-bf0f-18dac9ac7659" x="455" y="0" width="80" height="24" forecolor="#FFFFFF" backcolor="#5A3A24" mode="Opaque" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box rightPadding="4"/>
+			<text><![CDATA[Total]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24">
+			<element kind="textField" uuid="a05310f3-729b-4cb1-af1b-2d7eb80e521d" x="0" y="0" width="35" height="24" fontSize="10.0" vTextAlign="Middle">
+				<box leftPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#E0D0BC"/>
+				</box>
+				<expression><![CDATA[$F{itemNo}]]></expression>
+			</element>
+			<element kind="textField" uuid="0731ee7b-9e0a-4327-9ce7-2c152f21a0e4" x="35" y="0" width="80" height="24" fontSize="10.0" blankWhenNull="true" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="0.5" lineColor="#E0D0BC"/>
+				</box>
+				<expression><![CDATA[$F{code}]]></expression>
+			</element>
+			<element kind="textField" uuid="17be5033-2ea0-4b83-8b04-7ea86224ca0c" x="115" y="0" width="210" height="24" fontSize="10.0" blankWhenNull="true" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="0.5" lineColor="#E0D0BC"/>
+				</box>
+				<expression><![CDATA[$F{itemName}]]></expression>
+			</element>
+			<element kind="textField" uuid="7139a354-5e6f-4189-979e-6bd0775f7f4b" x="325" y="0" width="50" height="24" fontSize="10.0" pattern="#,##0" hTextAlign="Right" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="0.5" lineColor="#E0D0BC"/>
+				</box>
+				<expression><![CDATA[$F{quantity}]]></expression>
+			</element>
+			<element kind="textField" uuid="fe4988d5-cea8-48cc-93cb-bec08491972d" x="375" y="0" width="80" height="24" fontSize="10.0" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<box>
+					<bottomPen lineWidth="0.5" lineColor="#E0D0BC"/>
+				</box>
+				<expression><![CDATA[$F{unitPrice}]]></expression>
+			</element>
+			<element kind="textField" uuid="d85a1074-6a17-4ff6-8390-594410303ab8" x="455" y="0" width="80" height="24" fontSize="10.0" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<box rightPadding="4">
+					<bottomPen lineWidth="0.5" lineColor="#E0D0BC"/>
+				</box>
+				<expression><![CDATA[$F{lineTotal}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<pageFooter height="20">
+		<element kind="textField" uuid="3424c9f1-a21c-4d71-96f1-0afb76c25f98" x="335" y="2" width="100" height="16" forecolor="#888888" fontSize="8.0" hTextAlign="Right">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER} + " of "]]></expression>
+		</element>
+		<element kind="textField" uuid="a95da474-ab61-4312-ad42-2ca281d25c9d" x="435" y="2" width="100" height="16" forecolor="#888888" fontSize="8.0" evaluationTime="Report">
+			<expression><![CDATA[$V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+	<summary height="170">
+		<element kind="staticText" uuid="909ae94f-6996-4d08-bd61-cf1164bea2ec" x="335" y="10" width="100" height="18" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Subtotal]]></text>
+		</element>
+		<element kind="textField" uuid="a5004fa1-8c7b-4c51-a61b-9b1cc1758b2e" x="435" y="10" width="96" height="18" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$P{subtotal}]]></expression>
+		</element>
+		<element kind="staticText" uuid="e3ac88ea-5b44-469c-879e-494b2b4fc902" x="335" y="28" width="100" height="18" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Discount]]></text>
+		</element>
+		<element kind="textField" uuid="19c12f11-37f3-4c93-b6bf-0a72e925eff9" x="435" y="28" width="96" height="18" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA["- " + $P{discount}]]></expression>
+		</element>
+		<element kind="staticText" uuid="c5eb4136-cd2a-4b53-bb8e-f8bfe5687ddf" x="335" y="50" width="100" height="26" backcolor="#F5E8D8" mode="Opaque" fontSize="12.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[GRAND TOTAL]]></text>
+		</element>
+		<element kind="textField" uuid="328dd9b7-c3bb-4904-a375-c337d477f91e" x="435" y="50" width="100" height="26" backcolor="#F5E8D8" mode="Opaque" fontSize="12.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<box rightPadding="4"/>
+			<expression><![CDATA["LKR " + $P{total}]]></expression>
+		</element>
+		<element kind="staticText" uuid="bc689871-0ab7-44c7-9a0a-db68b6606a66" x="335" y="82" width="100" height="18" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Paid]]></text>
+		</element>
+		<element kind="textField" uuid="21f55320-ca04-457d-b0b4-3ba2dc0fcad7" x="435" y="82" width="96" height="18" fontSize="10.0" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$P{paid}]]></expression>
+		</element>
+		<element kind="staticText" uuid="b76fb320-cfab-414c-9885-ca243d7bd53b" x="335" y="100" width="100" height="18" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Balance Due]]></text>
+		</element>
+		<element kind="textField" uuid="8b404dd4-46a9-422a-9e13-ff2ff4896af1" x="435" y="100" width="96" height="18" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<expression><![CDATA[$P{balance}]]></expression>
+		</element>
+		<element kind="line" uuid="c19dbd5d-824c-461b-9175-7fcdb0a2306c" x="0" y="136" width="535" height="1" forecolor="#E0D0BC"/>
+		<element kind="staticText" uuid="e7653c69-d181-4b4b-9d1b-ab518b6191d2" x="0" y="142" width="535" height="18" forecolor="#5A3A24" fontSize="10.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Thank you for shopping with us!]]></text>
+		</element>
+	</summary>
+</jasperReport>

@@ -1,0 +1,191 @@
+.purchase-form-label {
+    -fx-text-fill: #24170F;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.purchase-textfield {
+    -fx-background-color: white;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2D2119;
+}
+
+.purchase-textfield:focused {
+    -fx-border-color: #A66A3F;
+    -fx-border-width: 1.5;
+}
+
+.purchase-readonly-field {
+    -fx-background-color: #ECE8E4;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: #777777;
+}
+
+.purchase-combo {
+    -fx-background-color: white;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.purchase-combo:focused {
+    -fx-border-color: #A66A3F;
+}
+
+.purchase-spinner {
+    -fx-background-color: white;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.purchase-total-card {
+    -fx-background-color: #F4DFC9;
+    -fx-background-radius: 12;
+    -fx-border-color: #E8CDB2;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+}
+
+.purchase-total-label {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 15 8 15;
+}
+
+.purchase-total-amount {
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.purchase-button {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 11 20 11 20;
+    -fx-cursor: hand;
+}
+
+.purchase-button:hover {
+    -fx-background-color: #70452B;
+}
+
+.purchase-add-button {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20 12 20;
+    -fx-cursor: hand;
+}
+
+.purchase-add-button:hover {
+    -fx-background-color: #70452B;
+}
+
+.purchase-clear-button {
+    -fx-background-color: #70452B;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 20 12 20;
+    -fx-cursor: hand;
+}
+
+.purchase-save-button {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22 12 22;
+    -fx-cursor: hand;
+}
+
+.purchase-print-button {
+    -fx-background-color: #4B2D1B;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22 12 22;
+    -fx-cursor: hand;
+}
+
+.purchase-delete-button {
+    -fx-background-color: #A51F1F;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 22 12 22;
+    -fx-cursor: hand;
+}
+
+.purchase-delete-button:hover {
+    -fx-background-color: #C62828;
+}
+
+.purchase-table {
+    -fx-background-color: white;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+}
+
+.purchase-table .column-header-background {
+    -fx-background-color: #F4DFC9;
+}
+
+.purchase-table .column-header {
+    -fx-background-color: #F4DFC9;
+    -fx-border-color: #DDC3AA;
+    -fx-size: 42px;
+}
+
+.purchase-table .column-header .label {
+    -fx-text-fill: #24170F;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.purchase-table .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 38px;
+}
+
+.purchase-table .table-row-cell:selected {
+    -fx-background-color: #E8DBCA;
+}
+
+.purchase-notes {
+    -fx-background-color: white;
+    -fx-border-color: #D6C4B5;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-size: 14px;
+    -fx-padding: 8;
+}
+
+.purchase-notes:focused {
+    -fx-border-color: #A66A3F;
+}

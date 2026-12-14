@@ -1,0 +1,201 @@
+
+/* =========================================
+   NIRMAN FURNITURE - PROFILE PAGE
+   ========================================= */
+
+.order-root {
+    -fx-background-color: #F5E8D8;
+}
+
+.content-area {
+    -fx-background-color: #F5E8D8;
+}
+
+/* HEADER */
+.customer-banner {
+    -fx-background-color: linear-gradient(to right, #E8DBCA, #F9F5F0);
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+}
+
+.banner-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #321A0B;
+}
+
+.banner-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #80634E;
+}
+
+.banner-user {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #321A0B;
+}
+
+.banner-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: #80634E;
+}
+
+/* LOGOUT */
+.logout-Btn {
+    -fx-background-color: #321A0B;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.logout-Btn:hover {
+    -fx-background-color: #684329;
+}
+
+/* MAIN PROFILE CARD */
+.order-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-effect: dropshadow(gaussian, rgba(50,26,11,0.08), 12, 0, 0, 3);
+}
+
+/* PROFILE SECTIONS */
+.section-box {
+    -fx-background-color: #FAF7F3;
+    -fx-background-radius: 12;
+    -fx-border-color: #E8DBCA;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+}
+
+.section-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #321A0B;
+}
+
+/* FORM LABELS */
+.form-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #684329;
+}
+
+/* INPUT FIELDS */
+.order-field {
+    -fx-background-color: white;
+    -fx-border-color: #D8C5B2;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 9 12;
+    -fx-font-size: 13px;
+    -fx-text-fill: #321A0B;
+}
+
+.order-field:focused {
+    -fx-border-color: #8B5E3C;
+    -fx-border-width: 1.5;
+}
+
+.readonly-field {
+    -fx-background-color: #F0E9E1;
+    -fx-text-fill: #80634E;
+}
+
+/* PROFILE IMAGE */
+#profileImageLabel {
+    -fx-background-color: #E8DBCA;
+    -fx-background-radius: 100;
+    -fx-text-fill: #684329;
+}
+
+/* PROFILE ROLE */
+#profileRoleLabel {
+    -fx-background-color: #F3D9B9;
+    -fx-background-radius: 15;
+    -fx-text-fill: #684329;
+    -fx-font-weight: bold;
+}
+
+/* PROFILE BUTTONS */
+.button {
+    -fx-background-color: #684329;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 10 18;
+}
+
+.button:hover {
+    -fx-background-color: #321A0B;
+}
+
+#changePhotoBtn {
+    -fx-background-color: #E8DBCA;
+    -fx-text-fill: #321A0B;
+}
+
+#changePhotoBtn:hover {
+    -fx-background-color: #D8C5B2;
+}
+
+#saveChangesBtn {
+    -fx-background-color: #321A0B;
+    -fx-text-fill: white;
+}
+
+#saveChangesBtn:hover {
+    -fx-background-color: #684329;
+}
+
+#resetBtn {
+    -fx-background-color: #E8DBCA;
+    -fx-text-fill: #321A0B;
+}
+
+#resetBtn:hover {
+    -fx-background-color: #D8C5B2;
+}
+
+/* ACTIVITY TABLE */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #E8DBCA;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E8DBCA;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 38px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #321A0B;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #F0E9E1 transparent;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #E8DBCA;
+    -fx-text-background-color: #321A0B;
+}
+
+.table-cell {
+    -fx-text-fill: #4B2D1B;
+    -fx-font-size: 12px;
+}

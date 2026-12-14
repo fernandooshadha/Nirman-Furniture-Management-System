@@ -1,0 +1,82 @@
+/* Shared look for the Cashier, Inventory Manager and Delivery Coordinator dashboards */
+
+.role-banner {
+    -fx-background-color: #704321;
+    -fx-background-radius: 14;
+}
+
+.role-banner-title {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.role-banner-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #F5E8D8;
+}
+
+.role-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-effect: dropshadow(gaussian, rgba(50, 26, 11, 0.15), 10, 0.1, 0, 2);
+}
+
+.role-card-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6B4A33;
+}
+
+.role-card-value {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #704321;
+}
+
+.role-card-value-warn {
+    -fx-font-size: 27px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #C0392B;
+}
+
+.role-card-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8A7A6D;
+}
+
+.role-section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #321A0B;
+}
+
+.role-quick-btn {
+    -fx-background-color: #704321;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20 10 20;
+    -fx-cursor: hand;
+}
+
+.role-quick-btn:hover {
+    -fx-background-color: #8A5530;
+}
+
+.role-logout-btn {
+    -fx-background-color: #F1D2AC;
+    -fx-text-fill: #321A0B;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.role-logout-btn:hover {
+    -fx-background-color: #E6BF8E;
+}
+
+.role-card .list-cell {
+    -fx-font-size: 13px;
+}

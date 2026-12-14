@@ -1,0 +1,61 @@
+/* Expenses page - only what Order.css / Payment.css / Customer.css do not already provide */
+
+.btn-danger {
+    -fx-background-color: #A33A2B;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 22 9 22;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #8A2E21;
+}
+
+.btn-danger:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled {
+    -fx-opacity: 0.45;
+}
+
+.date-picker,
+.date-picker .text-field {
+    -fx-background-radius: 8;
+}
+
+.expense-summary {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #704321;
+}
+
+/* Payment.css (loaded after Order.css) turns every .button brown; restore the distinct button looks */
+.btn-primary {
+    -fx-background-color: #4B2D1B;
+    -fx-text-fill: white;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #6B4430;
+}
+
+.btn-secondary {
+    -fx-background-color: #D9B99B;
+    -fx-text-fill: #3A2113;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #CFA77F;
+}
+
+/* Settings page */
+.settings-note {
+    -fx-font-size: 12px;
+    -fx-text-fill: #8A7566;
+}
+
+.settings-check {
+    -fx-font-size: 14px;
+    -fx-text-fill: #3A2A1E;
+}

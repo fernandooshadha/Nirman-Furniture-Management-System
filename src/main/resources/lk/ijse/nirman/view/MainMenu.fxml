@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane fx:id="root" minHeight="600.0" minWidth="900.0" prefHeight="768.0" prefWidth="1366.0" styleClass="root-pane" stylesheets="@../css/MainMenu.css" xmlns="http://javafx.com/javafx/17.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.nirman.controller.MainMenuController">
+
+    <children>
+        <Region styleClass="dark-overlay" />
+
+        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="498.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="591.0" prefWidth="498.0" spacing="14.0" styleClass="menu-card" StackPane.alignment="CENTER">
+
+            <padding>
+                <Insets bottom="30.0" left="36.0" right="36.0" top="34.0" />
+            </padding>
+
+            <children>
+                <Label prefHeight="80.0" prefWidth="398.0" styleClass="card-title" text="Welcome to Nirman" />
+
+                <Label styleClass="card-subtitle" text="Furniture Management System">
+                    <VBox.margin>
+                        <Insets bottom="14.0" />
+                    </VBox.margin>
+                </Label>
+
+                <HBox fx:id="registerOption" alignment="CENTER_LEFT" onMouseClicked="#handleRegister" prefHeight="75.0" prefWidth="425.0" spacing="16.0" styleClass="menu-option">
+
+                    <padding>
+                        <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+                    </padding>
+
+                    <children>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/user-plus-solid.png" />
+                     </image>
+                  </ImageView>
+                        <Line endY="40.0" styleClass="option-divider" />
+
+                        <VBox fx:id="registerTextBox" prefHeight="30.0" prefWidth="283.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="option-title" text="Register" />
+                                <Label styleClass="option-sub" text="Create a new account" />
+                            </children>
+                        </VBox>
+
+                        <Label styleClass="option-chevron" text="›" />
+                    </children>
+                </HBox>
+                
+            <HBox fx:id="btnLogin" alignment="CENTER_LEFT" onMouseClicked="#handleLogin" spacing="16.0" styleClass="menu-option">
+               <padding>
+                  <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+               </padding>
+               <children>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/right-to-bracket-solid.png" />
+                     </image>
+                  </ImageView>
+                  <Line endY="40.0" styleClass="option-divider" />
+                  <VBox HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="option-title" text="Login" />
+                        <Label styleClass="option-sub" text="Sign in to your account" />
+                     </children>
+                  </VBox>
+                  <Label styleClass="option-chevron" text="›" />
+               </children>
+            </HBox>
+
+                <HBox fx:id="btnExit" alignment="CENTER_LEFT" onMouseClicked="#handleExit" spacing="16.0" styleClass="menu-option">
+
+                    <padding>
+                        <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+                    </padding>
+
+                    <children>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/arrow-up-right-from-square-solid.png" />
+                     </image>
+                  </ImageView>
+                        <Line endY="40.0" styleClass="option-divider" />
+
+                        <VBox HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="option-title" text="Exit" />
+                                <Label styleClass="option-sub" text="Close the application" />
+                            </children>
+                        </VBox>
+
+                        <Label styleClass="option-chevron" text="›" />
+                    </children>
+                </HBox>
+
+                <Line endX="440.0" styleClass="footer-line">
+                    <VBox.margin>
+                        <Insets top="8.0" />
+                    </VBox.margin>
+                </Line>
+
+                <HBox alignment="CENTER" spacing="8.0">
+                    <children>
+                        <Label styleClass="footer-icon" text="▰" />
+                        <Label styleClass="footer-title" text="Nirman Furniture" />
+                        <Label styleClass="footer-sub" text="· Manage your furniture business in one place" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>

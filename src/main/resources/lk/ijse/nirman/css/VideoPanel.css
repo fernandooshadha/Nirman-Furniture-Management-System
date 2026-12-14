@@ -1,0 +1,149 @@
+/* =========================================
+   NIRMAN FURNITURE - FULL VIDEO BACKGROUND
+   + LIQUID GLASS CARD
+   (used by the Login and Register pages)
+   ========================================= */
+
+.video-pane {
+    -fx-background-color: #140D08;
+    -fx-font-family: "Segoe UI";
+}
+
+/* Used only if the video cannot be played */
+.video-fallback {
+    -fx-background-image: url("../images/showroom.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+/* Dark tint over the whole video so the card and text stand out */
+.video-overlay-full {
+    -fx-background-color: rgba(16, 9, 4, 0.50);
+}
+
+.video-eyebrow {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #D9A441;
+}
+
+.video-slogan {
+    -fx-font-size: 15px;
+    -fx-text-fill: rgba(240, 225, 204, 0.92);
+}
+
+/* =========================================
+   LIQUID GLASS CARD
+   Knobs:  0.30 / 0.08  -> how "frosted" the card is (higher = more white)
+           0.75 / 0.15  -> brightness of the glass edge
+   ========================================= */
+.video-pane .login-card,
+.video-pane .register-form-panel {
+    -fx-background-color: linear-gradient(to bottom right,
+        rgba(255, 255, 255, 0.30),
+        rgba(255, 255, 255, 0.08));
+    -fx-background-radius: 28px;
+
+    -fx-border-color: linear-gradient(to bottom right,
+        rgba(255, 255, 255, 0.75),
+        rgba(255, 255, 255, 0.15));
+    -fx-border-radius: 28px;
+    -fx-border-width: 1.3px;
+
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 30, 0.1, 0, 12);
+}
+
+/* ---------- Text on glass ---------- */
+.video-pane .title-text,
+.video-pane .register-title {
+    -fx-fill: #FFFFFF;
+}
+
+.video-pane .subtitle-text,
+.video-pane .reg-subtitle,
+.video-pane .register-subtitle {
+    -fx-fill: rgba(255, 255, 255, 0.80);
+}
+
+.video-pane .field-label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.video-pane .register-label {
+    -fx-fill: #FFFFFF;
+}
+
+.video-pane .message-label {
+    -fx-text-fill: #FFB4A8;
+}
+
+.video-pane .register-error {
+    -fx-fill: #FFB4A8;
+}
+
+/* ---------- Inputs (clear glass fields) ---------- */
+.video-pane .text-field,
+.video-pane .password-field,
+.video-pane .register-field {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-text-fill: #FFFFFF;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.65);
+}
+
+.video-pane .text-field:focused,
+.video-pane .password-field:focused,
+.video-pane .register-field:focused {
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-border-color: #E8C48F;
+    -fx-border-width: 1.5px;
+}
+
+/* Role drop-down (the selected value shown on the card) */
+.video-pane .combo-box .list-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+.video-pane .combo-box .arrow {
+    -fx-background-color: #FFFFFF;
+}
+
+/* ---------- Check box ---------- */
+.video-pane .check-box {
+    -fx-text-fill: #FFFFFF;
+}
+
+.video-pane .check-box .box {
+    -fx-background-color: rgba(255, 255, 255, 0.16);
+    -fx-border-color: rgba(255, 255, 255, 0.55);
+}
+
+.video-pane .check-box:selected .box {
+    -fx-background-color: #B58A5A;
+    -fx-border-color: #B58A5A;
+}
+
+/* ---------- Secondary buttons (primary gold buttons stay as they are) ---------- */
+.video-pane .back-menu-button,
+.video-pane .register-secondary-button {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-border-color: rgba(255, 255, 255, 0.50);
+    -fx-text-fill: #FFFFFF;
+}
+
+.video-pane .back-menu-button:hover,
+.video-pane .register-secondary-button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-border-color: rgba(255, 255, 255, 0.85);
+    -fx-text-fill: #FFFFFF;
+}
+
+.video-pane .register-link {
+    -fx-border-color: rgba(255, 255, 255, 0.50);
+    -fx-text-fill: #F0D2A8;
+}
+
+.video-pane .register-link:hover {
+    -fx-text-fill: #FFFFFF;
+}

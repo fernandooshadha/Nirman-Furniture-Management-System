@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="sidebarRoot"
+      alignment="TOP_CENTER"
+      minWidth="215.0"
+      prefWidth="215.0"
+      maxWidth="215.0"
+      spacing="10.0"
+      styleClass="sidebar"
+      stylesheets="@../css/Sidebar.css"
+      xmlns="http://javafx.com/javafx/17.0.2"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="lk.ijse.nirman.controller.SidebarController">
+
+    <padding>
+        <Insets bottom="15.0" left="15.0" right="15.0" top="20.0"/>
+    </padding>
+
+    <children>
+
+        <ImageView fitHeight="105.0"
+                   fitWidth="150.0"
+                   pickOnBounds="true"
+                   preserveRatio="true">
+            <image>
+                <Image url="@../images/logo-without-bg.png"/>
+            </image>
+        </ImageView>
+
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    styleClass="sidebar-scroll"
+                    vbarPolicy="AS_NEEDED"
+                    VBox.vgrow="ALWAYS">
+
+            <content>
+                <VBox fx:id="menuBox"
+                      spacing="8.0"
+                      styleClass="sidebar-menu">
+
+                    <children>
+
+                        <Button fx:id="homeMenu"
+                                onAction="#handleDashboardHome"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Dashboard">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="⌂"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="categoryBtn"
+                                onAction="#handleCategory"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Category">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▦"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="supplierBtn"
+                                onAction="#handleSupplier"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Supplier">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="♙"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="furnitureBtn"
+                                onAction="#handleFurniture"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Furniture">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▨"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="customerBtn"
+                                onAction="#handleCustomer"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Customer">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="♧"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="purchaseBtn"
+                                onAction="#handlePurchase"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Purchase">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▤"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="orderBtn"
+                                onAction="#handleOrder"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Order">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▣"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="paymentBtn"
+                                onAction="#handlePayment"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Payment">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▭"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="inventoryBtn"
+                                onAction="#handleInventory"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Inventory">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="⇥"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="reportBtn"
+                                onAction="#handleReport"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Report">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▥"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="deliveryBtn"
+                                onAction="#handleDelivery"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Delivery">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="➤"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="expensesBtn"
+                                onAction="#handleExpenses"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Expenses">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="▧"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="settingsBtn"
+                                onAction="#handleSettings"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Settings">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="⚙"/>
+                            </graphic>
+                        </Button>
+
+                        <Button fx:id="profileBtn"
+                                onAction="#handleProfile"
+                                maxWidth="Infinity"
+                                mnemonicParsing="false"
+                                prefHeight="34.0"
+                                styleClass="sidebar-btn"
+                                text="Profile">
+                            <graphic>
+                                <Label styleClass="sidebar-icon" text="♟"/>
+                            </graphic>
+                        </Button>
+
+                    </children>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</VBox>
